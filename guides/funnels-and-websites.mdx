@@ -19,7 +19,7 @@ This is version 1. On purpose, the API does **not** publish, connect domains, at
 
 ## Copy a whole funnel from its addresses
 
-`POST /funnels/copy-from-urls` with a `name` and up to 15 `urls` in funnel order creates the funnel with one step per address. Each step's `type` is guessed from its address and page, with a `confidence` and the `reasons` (the words that decided it) - show them to the person and fix a wrong one with `PATCH /funnels/{hash}/steps/{step_id}` (`type`). Buttons are wired: "yes" goes to the next step, "no thanks" on an upsell to the following downsell (else the next step), both buttons on a downsell to the step after, and a button pointing at one of the copied addresses to that step. Text links that read like a decline are counted in `buttons.decline_text_links` for the person to check. Order steps come back with `needs_product: true`. Each address counts as one page change and one page copy, and both are checked before anything is created; addresses that could not be read, or that did not fit in the time, are listed in `not_copied`.
+`POST /funnels/copy-from-urls` with a `name` and up to 15 `urls` in funnel order creates the funnel with one step per address. Each step's `type` is guessed from its address and page, with a `confidence` and the `reasons` (the words that decided it) - show them to the person and fix a wrong one with `PATCH /funnels/{hash}/steps/{step_id}` (`type`). Buttons are wired: "yes" goes to the next step, "no thanks" on an upsell to the following downsell (else the next step), both buttons on a downsell to the step after, and a button pointing at one of the copied addresses to that step. Text links that read like a decline are counted in `buttons.decline_text_links` for the person to check. Order steps come back with `needs_product: true`. Each address counts as one page change and one page copy, and both are checked before anything is created; addresses that could not be read, or that did not fit in the time, are listed in `not_copied` with the reason: re-add a page that ran out of time with `POST /funnels/{hash}/steps` (`url`); do not retry one that could not be read. On a page with an order form, buy buttons scroll to that form instead of going to the next step.
 
 Websites work the same way with pages instead of steps, plus `POST /websites/{hash}/pages/{page_id}/home` to choose the home page.
 
@@ -34,10 +34,10 @@ Each response carries a `report` (what the conversion did) and plain-language `n
 | `<div data-sq-form="FORM_HASH"></div>` | Places that **existing** form (hashes from `GET /funnels/forms` or `GET /websites/forms`). |
 | A `<form>` | Left out. New forms are not created through the API; `report.forms_left_out` counts them. |
 | Custom code, scripts | Removed (`report.custom_code_removed`). Custom code is added by a person in the builder. |
-| Embedded frames (iframes) | Kept only from YouTube, Vimeo, Wistia, Loom, Calendly, Google Maps and Spotify, over https. Any other is removed (`report.iframes_removed`); a person can add it in the builder. |
+| Embedded frames (iframes) | Kept only from YouTube, Vimeo, Wistia, Loom, Calendly, Google Maps and Spotify, over https. Any other is removed (`report.iframes_removed`, and `iframes_removed_hosts` names the sites); a person can add it in the builder. |
 | An order form | Kept, without a product (`report.order_forms`). A person attaches the product and price in the app. |
 | An upsell button or order bump with a product | Its product and price are removed (`report.product_links_removed`). |
-| Video files (mp4, webm) | Copied to our storage: at most 3 per page, 1 GB each and 5 GB per workspace per day. A video over a limit stays on its source address; `report.videos_not_copied_per_page_cap`, `_daily_cap`, `_too_large` and `_time_budget` count them - tell the person. Players (YouTube, Vimeo, Wistia, Loom) stay players. |
+| Video files (mp4, webm) | Copied to our storage: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day. A video over a limit stays on its source address; `report.videos_not_copied_per_page_cap`, `_daily_cap`, `_too_large` and `_time_budget` count them - tell the person. Players (YouTube, Vimeo, Wistia, Loom) stay players. |
 
 ## The preview link
 
@@ -55,7 +55,7 @@ Opening it in the app clears this. The next change through the API sets it again
 - The plan must include the funnel builder (funnels) or the website builder (websites); otherwise `403 PLAN_UPGRADE_REQUIRED`.
 - Funnels and websites created through the API count toward the plan's monthly limits (`429 BUILDER_LIMIT_REACHED`).
 - 60 page changes an hour and 20 page copies from a `url` a day, per workspace (`429 BUILDER_API_RATE_LIMITED`).
-- Video files: 3 per page, 1 GB each, 5 GB per workspace per day (bytes actually stored). Over a limit the video stays on its source; nothing is refused. Every page answer carries `video_limits`.
+- Video files: 40 per page, 1 GB each, 5 GB per workspace per day (bytes actually stored). Over a limit the video stays on its source; nothing is refused. Every page answer carries `video_limits`.
 - A key acts as the person who created it: they need the Funnels or Websites permission in the workspace.
 
 ## Scopes
