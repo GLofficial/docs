@@ -228,6 +228,31 @@ Each tool needs the scope shown on your API key (or granted at OAuth sign-in). A
 | `pause_profile` / `resume_profile` / `delete_profile` | Profile lifecycle | `profiles:write` |
 | `get_account_billing` | Per-account profile billing summary | `profiles:read` |
 
+### Funnels and websites
+
+Build funnels and websites from HTML. **Nothing is published**: the agent gives you the preview link, and a person reviews, attaches products, connects a domain and publishes in the app. Forms: only existing ones can be placed. Custom code is removed. Video files are copied up to 3 per page, 1 GB each and 5 GB per workspace per day; the agent tells you about any left on their source. See [Funnels and websites](/guides/funnels-and-websites).
+
+| Tool | What it does | Scope |
+|------|--------------|-------|
+| `list_funnels` / `get_funnel` | List funnels / one funnel with its steps and preview links | `funnels:read` |
+| `list_funnel_templates` | Templates a funnel can start from | `funnels:read` |
+| `copy_funnel_from_urls` | Copy a whole funnel from up to 15 page addresses: one step each, step types guessed (shown with their reasons), buttons wired | `funnels:write` |
+| `create_funnel` / `update_funnel` | Create a funnel (blank or from a template) / rename it, change its colours and fonts | `funnels:write` |
+| `add_funnel_step` / `update_funnel_step` / `delete_funnel_step` | Add a step (optionally with its page) / change title, slug, type, next step / delete it | `funnels:write` |
+| `set_funnel_step_page` | Set a step's page from HTML or a public URL; answers what was converted and what was left out | `funnels:write` |
+| `reorder_funnel_steps` | Put the steps in a new order | `funnels:write` |
+| `list_funnel_step_versions` / `restore_funnel_step_version` | A step's version history / undo to an earlier version | `funnels:read` / `funnels:write` |
+| `get_funnel_preview_link` | The preview link of the funnel and of every step | `funnels:read` |
+| `get_funnel_stats` | Views, sign-ups and conversion per step | `funnels:read` |
+| `list_forms` | Existing forms to place on a page | `funnels:read` or `websites:read` |
+| `list_websites` / `get_website` | List websites / one website with its pages and preview links | `websites:read` |
+| `list_website_templates` | Templates a website can start from | `websites:read` |
+| `create_website` / `update_website` | Create a website (blank or from a template) / rename it, change its colours and fonts | `websites:write` |
+| `add_website_page` / `update_website_page` / `delete_website_page` | Add a page (optionally with its content) / change title or path / delete it | `websites:write` |
+| `set_website_page` | Set a page's content from HTML or a public URL | `websites:write` |
+| `reorder_website_pages` / `set_website_home_page` | Page order / which page is the home page | `websites:write` |
+| `get_website_preview_link` | The preview link of the website and of every page | `websites:read` |
+
 ## The full API catalog (operations facade)
 
 Beyond the curated tools above, **three facade tools expose the full SmartlyQ API catalog** (100+ operations across Chatbot, Media, Short URLs, AI Captain, Account, and more) without flooding the model's context:

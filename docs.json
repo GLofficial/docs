@@ -93,6 +93,7 @@
               "guides/billing-and-credits",
               "guides/rate-limiting",
               "guides/async-jobs",
+              "guides/funnels-and-websites",
               "guides/errors"
             ]
           },
@@ -306,6 +307,56 @@
               "POST /profiles/{id}/resume",
               "DELETE /profiles/{id}",
               "GET /me/account-billing"
+            ]
+          },
+          {
+            "group": "Builders",
+            "pages": [
+              {
+                "group": "Funnels",
+                "pages": [
+                  "GET /funnels",
+                  "POST /funnels",
+                  "POST /funnels/copy-from-urls",
+                  "GET /funnels/templates",
+                  "GET /funnels/forms",
+                  "GET /funnels/{hash}",
+                  "PATCH /funnels/{hash}",
+                  "DELETE /funnels/{hash}",
+                  "GET /funnels/{hash}/preview-link",
+                  "GET /funnels/{hash}/steps",
+                  "POST /funnels/{hash}/steps",
+                  "POST /funnels/{hash}/steps/reorder",
+                  "GET /funnels/{hash}/steps/{step_id}",
+                  "PATCH /funnels/{hash}/steps/{step_id}",
+                  "DELETE /funnels/{hash}/steps/{step_id}",
+                  "PUT /funnels/{hash}/steps/{step_id}/content",
+                  "GET /funnels/{hash}/stats",
+                  "GET /funnels/{hash}/steps/{step_id}/versions",
+                  "POST /funnels/{hash}/steps/{step_id}/versions/{version_id}/restore"
+                ]
+              },
+              {
+                "group": "Websites",
+                "pages": [
+                  "GET /websites",
+                  "POST /websites",
+                  "GET /websites/templates",
+                  "GET /websites/forms",
+                  "GET /websites/{hash}",
+                  "PATCH /websites/{hash}",
+                  "DELETE /websites/{hash}",
+                  "GET /websites/{hash}/preview-link",
+                  "GET /websites/{hash}/pages",
+                  "POST /websites/{hash}/pages",
+                  "POST /websites/{hash}/pages/reorder",
+                  "GET /websites/{hash}/pages/{page_id}",
+                  "PATCH /websites/{hash}/pages/{page_id}",
+                  "DELETE /websites/{hash}/pages/{page_id}",
+                  "PUT /websites/{hash}/pages/{page_id}/content",
+                  "POST /websites/{hash}/pages/{page_id}/home"
+                ]
+              }
             ]
           },
           {

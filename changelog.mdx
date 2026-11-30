@@ -6,6 +6,19 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="November 30, 2026" tags={["API", "MCP"]}>
+## Build funnels and websites from HTML
+
+- **New endpoints** under `/funnels` and `/websites`: create (blank or from a template), steps and pages, set a page from HTML or a public URL, reorder, version history and restore (funnels), stats (funnels), home page (websites), templates, existing forms, preview links. See [Funnels and websites](/guides/funnels-and-websites).
+- **Copy a whole funnel** from up to 15 page addresses with `POST /funnels/copy-from-urls`: one step per address, each step's type guessed with a confidence and the reasons, buttons wired to the right next step.
+- **Video files are copied** with tighter limits than the app: 3 per page, 1 GB each, 5 GB per workspace per day. A video over a limit stays on its source and the report says why.
+- **Nothing is published through the API.** Products, domains, new forms and custom code also stay with a person in the app. A page's `<form>` is left out; place an existing form with `<div data-sq-form="FORM_HASH"></div>`.
+- **Preview links** (`preview_url`) show the latest saved version. Until someone opens a funnel or website in the app after a change through the API, its preview shows a "Preview - not published" bar and refuses sign-ups and checkout.
+- **New scopes** `funnels:read`, `funnels:write`, `websites:read`, `websites:write`. **Limits:** the plan's monthly funnels and websites, 60 page changes an hour and 20 page copies from a URL a day per workspace.
+- **New error codes** `FUNNEL_NOT_FOUND`, `WEBSITE_NOT_FOUND`, `STEP_NOT_FOUND`, `PAGE_NOT_FOUND`, `VERSION_NOT_FOUND`, `TEMPLATE_NOT_FOUND`, `PAGE_CONVERT_FAILED`, `PAGE_FETCH_FAILED`, `BUILDER_LIMIT_REACHED`, `BUILDER_API_RATE_LIMITED`, `PREVIEW_NOT_REVIEWED`. See [Errors](/guides/errors).
+- **MCP:** new funnel and website tools (`create_funnel`, `add_funnel_step`, `set_funnel_step_page`, `get_funnel_preview_link` and more). See [MCP server](/mcp-server).
+</Update>
+
 <Update label="November 25, 2026" tags={["API", "MCP"]}>
 ## Post into your own community groups
 
