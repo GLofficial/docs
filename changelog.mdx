@@ -6,6 +6,15 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 1, 2026" tags={["API", "MCP"]}>
+## Funnel pages: step links, order forms and reading a page back
+
+- **Step links:** in a page's HTML, `href="step:SLUG"` and `href="step:next"` link a button to a funnel step, and `href="page:SLUG"` links a website page. A paragraph that is only a step link (`<p><a href="step:downsell">No thanks</a></p>`) becomes a quiet button. A link to a step or page that does not exist is never kept as a link and is listed in `unknown_links`; a link where no link can go is counted in `report.step_links_dead`. See [Linking steps and checkout](/guides/funnels-and-websites#linking-steps-and-checkout).
+- **Order forms:** `<div data-sq-order-form="two-step"></div>` (`one-step`, `two-step` or `sectioned`) places our order form on a funnel checkout step, without a product. Website pages cannot take order forms.
+- **Reading a page back:** page answers and `GET /funnels/{hash}/steps/{step_id}` / `GET /websites/{hash}/pages/{page_id}` now list `buttons` (label and where each goes), `order_forms`, `forms` and `needs_product`, so an agent can check a page without a browser. New report keys `orders_placed`, `order_forms_left_out`, `order_form_kind_unknown`, `order_form_markers_ignored`, `step_links`, `step_links_unknown`, `step_links_unlinked`, `step_links_dead`.
+- **MCP:** new tools `get_funnel_step` and `get_website_page`; the page tools explain the link and order-form syntax.
+</Update>
+
 <Update label="November 30, 2026" tags={["API", "MCP"]}>
 ## Build funnels and websites from HTML
 

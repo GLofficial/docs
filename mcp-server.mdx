@@ -239,7 +239,8 @@ Build funnels and websites from HTML. **Nothing is published**: the agent gives 
 | `copy_funnel_from_urls` | Copy a whole funnel from up to 15 page addresses: one step each, step types guessed (shown with their reasons), buttons wired | `funnels:write` |
 | `create_funnel` / `update_funnel` | Create a funnel (blank or from a template) / rename it, change its colours and fonts | `funnels:write` |
 | `add_funnel_step` / `update_funnel_step` / `delete_funnel_step` | Add a step (optionally with its page) / change title, slug, type, next step / delete it | `funnels:write` |
-| `set_funnel_step_page` | Set a step's page from HTML or a public URL; answers what was converted and what was left out | `funnels:write` |
+| `set_funnel_step_page` | Set a step's page from HTML or a public URL; answers what was converted and what was left out, and every button with where it goes. Link buttons with `href="step:SLUG"`; place an order form with `<div data-sq-order-form="two-step"></div>` | `funnels:write` |
+| `get_funnel_step` | One step and what is on its page: buttons and where they go, order forms, forms, `needs_product` - no browser needed | `funnels:read` |
 | `reorder_funnel_steps` | Put the steps in a new order | `funnels:write` |
 | `list_funnel_step_versions` / `restore_funnel_step_version` | A step's version history / undo to an earlier version | `funnels:read` / `funnels:write` |
 | `get_funnel_preview_link` | The preview link of the funnel and of every step | `funnels:read` |
@@ -249,7 +250,8 @@ Build funnels and websites from HTML. **Nothing is published**: the agent gives 
 | `list_website_templates` | Templates a website can start from | `websites:read` |
 | `create_website` / `update_website` | Create a website (blank or from a template) / rename it, change its colours and fonts | `websites:write` |
 | `add_website_page` / `update_website_page` / `delete_website_page` | Add a page (optionally with its content) / change title or path / delete it | `websites:write` |
-| `set_website_page` | Set a page's content from HTML or a public URL | `websites:write` |
+| `set_website_page` | Set a page's content from HTML or a public URL; link other pages with `href="page:SLUG"` | `websites:write` |
+| `get_website_page` | One page and what is on it: buttons and where they go, forms, order forms and `needs_product` | `websites:read` |
 | `reorder_website_pages` / `set_website_home_page` | Page order / which page is the home page | `websites:write` |
 | `get_website_preview_link` | The preview link of the website and of every page | `websites:read` |
 

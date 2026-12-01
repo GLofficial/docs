@@ -12,10 +12,11 @@ This is version 1. On purpose, the API does **not** publish, connect domains, at
 
 1. Optionally `GET /funnels/templates` and start from one, or start blank.
 2. `POST /funnels` with a `name` (and `template_id`).
-3. For each step: `POST /funnels/{hash}/steps` with `title`, `type` and the page `html` - or set the page later with `PUT /funnels/{hash}/steps/{step_id}/content`.
-4. Link the steps: `PATCH /funnels/{hash}/steps/{step_id}` with `next_step_id`, or point buttons at the next step.
-5. Give the person the preview link (`GET /funnels/{hash}/preview-link`, also in every response as `preview_url`).
-6. The person opens the funnel in the app, attaches products, connects a domain and publishes.
+3. Create **every step first**: `POST /funnels/{hash}/steps` with `title`, `type` and `slug`, without a page.
+4. Then write each step's page with `PUT /funnels/{hash}/steps/{step_id}/content`, linking its buttons to the other steps with `href="step:SLUG"` (see [Linking steps and checkout](#linking-steps-and-checkout)). Links can only find steps that already exist.
+5. Check each answer's `buttons`, `order_forms` and `unknown_links` - no browser needed. `GET /funnels/{hash}/steps/{step_id}` reads a page back later.
+6. Give the person the preview link (`GET /funnels/{hash}/preview-link`, also in every response as `preview_url`).
+7. The person opens the funnel in the app, attaches products, connects a domain and publishes.
 
 ## Copy a whole funnel from its addresses
 
@@ -35,9 +36,50 @@ Each response carries a `report` (what the conversion did) and plain-language `n
 | A `<form>` | Left out. New forms are not created through the API; `report.forms_left_out` counts them. |
 | Custom code, scripts | Removed (`report.custom_code_removed`). Custom code is added by a person in the builder. |
 | Embedded frames (iframes) | Kept only from YouTube, Vimeo, Wistia, Loom, Calendly, Google Maps and Spotify, over https. Any other is removed (`report.iframes_removed`, and `iframes_removed_hosts` names the sites); a person can add it in the builder. |
+| `<div data-sq-order-form="two-step"></div>` | Places our order form on a funnel step (`one-step`, `two-step` or `sectioned`; `two-step` when left out; any other value is placed as `two-step` and named in the notes). Its product comes from the step's Products tab, so `needs_product` stays `true` until a person attaches one there. Left out of a website page (`report.order_forms_left_out`). |
+| `href="step:SLUG"`, `href="step:next"`, `href="page:SLUG"` | Links to a step or page. See [Linking steps and checkout](#linking-steps-and-checkout). |
 | An order form | Kept, without a product (`report.order_forms`). A person attaches the product and price in the app. |
 | An upsell button or order bump with a product | Its product and price are removed (`report.product_links_removed`). |
 | Video files (mp4, webm) | Copied to our storage: at most 40 per page (as the app), 1 GB each and 5 GB per workspace per day. A video over a limit stays on its source address; `report.videos_not_copied_per_page_cap`, `_daily_cap`, `_too_large` and `_time_budget` count them - tell the person. Players (YouTube, Vimeo, Wistia, Loom) stay players. |
+
+## Linking steps and checkout
+
+Write links to other steps or pages with their slug. They become real links when the page is saved:
+
+| In the HTML | Funnel | Website |
+|---|---|---|
+| `<a class="button" href="step:thank-you">Yes, add it</a>` | A button to the step with slug `thank-you` | - |
+| `<a class="button" href="step:next">Continue</a>` | A button to the next step in the funnel's order (not the step's `next_step_id` setting: to skip a step, link it with `step:SLUG`). On the last step it leads nowhere until a step is added after it; the read-back and the notes say so. | - |
+| `<p><a href="step:downsell">No thanks</a></p>` | A paragraph that is **only** a step link becomes a quiet, text-style button to that step | - |
+| `Read the <a href="step:faq">FAQ</a> first.` | A step link inside a sentence, a heading or on an image cannot open a step: it keeps its words without the link (`report.step_links_unlinked`) | - |
+| `<a class="button" href="page:about">About us</a>` | - | A button to `/about` (`page:about#team` keeps the `#team`); `page:home` is the home page. Text links work too. |
+| `<div data-sq-order-form="two-step"></div>` | Our order form, without a product | Left out: order forms work on funnel steps only |
+
+An upsell page, with "No thanks" going to the downsell:
+
+```html
+<section>
+  <h2>Add the coaching call</h2>
+  <a class="button" href="step:thank-you">Yes! Add the call</a>
+  <p><a href="step:downsell">No thanks, I will figure it out</a></p>
+</section>
+```
+
+A link to a slug the funnel or website does not have is never kept as a link: the button is left out, a text link keeps its words, and `unknown_links` names it (`step:upsel ("Yes!")`). Fix the slug and send the page again. A link where no link can go (inside a list or table, for example) is counted in `report.step_links_dead`, and an order-form marker inside one is taken out (`report.order_form_markers_ignored`); the notes say so.
+
+### Reading a page back
+
+Every page answer that sends a page (`POST .../steps` with `html` or `url`, `PUT .../content`, and the website equivalents) and `GET /funnels/{hash}/steps/{step_id}` / `GET /websites/{hash}/pages/{page_id}` list what is on the page:
+
+| Field | What it says |
+|---|---|
+| `buttons` | Each button's `label` and `goes_to`: `step:SLUG`, `step:next`, `page:SLUG`, an address, `popup`, `one-click upsell, then ...`, or `nothing` (a button that leads nowhere) |
+| `order_forms` | Each order form's `type` and `has_product` (on a funnel step: whether the step's Products tab has a main product) |
+| `forms` | The existing forms placed |
+| `needs_product` | `true` while an order form or one-click upsell button has no product: a person attaches it in the app |
+| `unknown_links` | (page answers only) links to steps or pages that do not exist |
+
+An agent checks these instead of opening the page in a browser.
 
 ## The preview link
 
