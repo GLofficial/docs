@@ -32,7 +32,7 @@ description: "Every per-platform option you can set on a post, per platform."
 | `share_to_story` | Also publish the media as a story |
 | `share_to_feed` | Reels: whether the reel also appears in the main feed (Instagram's default when omitted) |
 | `first_comments` | Up to 5 comments posted right after publishing (`first_comment` legacy singular works) |
-| `_thumbnail.url` / `_thumbnail.timestamp_ms` | Reel cover image, or cover frame at an offset |
+| `_thumbnail.url` / `_thumbnail.timestamp_ms` | Reel cover image (JPEG only - a PNG or WebP cover is not sent and a frame of the video is used), or cover frame at an offset |
 
 ### YouTube
 | Key | Effect |
@@ -43,7 +43,7 @@ description: "Every per-platform option you can set on a post, per platform."
 | `tags` | Array of video tags/keywords |
 | `category_id` | Numeric YouTube category, e.g. `22` (People & Blogs). Categories differ by country - YouTube's `videoCategories.list` lists the ones you can use. When not set, YouTube applies its own default. |
 | `contains_synthetic_media` | `true` when the video contains realistic AI-generated or altered content (YouTube's disclosure) - only sent when you set it |
-| `_thumbnail.url` | Custom video thumbnail, JPEG or PNG, up to 50MB |
+| `_thumbnail.url` | Custom video thumbnail, JPEG or PNG, up to 50MB. The channel must be phone-verified on YouTube; otherwise the video publishes with YouTube's own thumbnail |
 
 ### TikTok
 | Key | Effect |
