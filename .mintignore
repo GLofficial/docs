@@ -5,3 +5,7 @@
 # Draft content
 drafts/
 *.draft.mdx
+
+# Agent instruction files (repo tooling, not documentation)
+AGENTS.md
+CLAUDE.md
