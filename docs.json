@@ -187,6 +187,8 @@
                   "GET /contacts/{id}/channels",
                   "GET /contacts/{id}/notes",
                   "POST /contacts/{id}/notes",
+                  "PATCH /contacts/{id}/notes/{note_id}",
+                  "DELETE /contacts/{id}/notes/{note_id}",
                   "POST /contacts/{id}/enroll",
                   "POST /contacts/{id}/messages"
                 ]
@@ -492,6 +494,8 @@
                   "GET /social/accounts/{account_id}/pinterest/boards",
                   "GET /social/accounts/{account_id}/youtube/playlists",
                   "GET /social/accounts/{account_id}/instagram/publishing-limit",
+                  "GET /social/accounts/{account_id}/community/authors",
+                  "GET /social/accounts/{account_id}/community/limits",
                   "GET /social/accounts/{account_id}/gmb/performance",
                   "GET /social/accounts/{account_id}/gmb/search-keywords",
                   "GET /social/accounts/{account_id}/instagram/stories",
