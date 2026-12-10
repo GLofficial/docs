@@ -1,0 +1,49 @@
+name: Notify copies
+
+# When a page, the menu or the API spec changes on main, ask the repo that
+# republishes these docs to rebuild: it starts on a push to its sync-request
+# branch. It also rebuilds daily, so a missed run is caught up.
+#
+# Requires two secrets: COPY_REPO (owner/name) and COPY_DEPLOY_KEY (a write
+# deploy key on that repo only). Without them this workflow does nothing.
+
+on:
+  push:
+    branches: [main]
+    paths: ['**.mdx', docs.json, openapi.json, style.css]
+  workflow_dispatch: {}
+
+concurrency:
+  group: notify-copies
+  cancel-in-progress: true
+
+permissions: {}
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Ask for a rebuild
+        env:
+          REPO: ${{ secrets.COPY_REPO }}
+          KEY: ${{ secrets.COPY_DEPLOY_KEY }}
+        run: |
+          if [ -z "$REPO" ] || [ -z "$KEY" ]; then
+            echo "No copy configured - skipping."
+            exit 0
+          fi
+          umask 077
+          printf '%s\n' "$KEY" > "$RUNNER_TEMP/key"
+          curl -fsS https://api.github.com/meta | jq -r '.ssh_keys[] | "github.com \(.)"' > "$RUNNER_TEMP/known_hosts"
+          export GIT_SSH_COMMAND="ssh -i $RUNNER_TEMP/key -o IdentitiesOnly=yes -o UserKnownHostsFile=$RUNNER_TEMP/known_hosts"
+          # This repo's logs are public: git output stays out of them.
+          git clone -q --depth 1 "git@github.com:$REPO.git" "$RUNNER_TEMP/copy" > /dev/null 2>&1 \
+            || { echo "::error::Could not reach the copy."; exit 1; }
+          cd "$RUNNER_TEMP/copy"
+          git -c user.name=GLofficial -c user.email=190250140+GLofficial@users.noreply.github.com \
+            commit -q --allow-empty -m "Sync request: docs ${GITHUB_SHA:0:7}"
+          git push -qf origin HEAD:refs/heads/sync-request > /dev/null 2>&1 \
+            || { echo "::error::Could not ask for a rebuild."; exit 1; }
+          rm -f "$RUNNER_TEMP/key"
+          echo "Rebuild requested."
