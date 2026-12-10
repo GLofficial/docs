@@ -6,6 +6,13 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 10, 2026" tags={["API", "MCP"]}>
+## Wallet balance: dollars and the next renewal date
+
+- **Currency:** `GET /me/balance` and `GET /me/billing` could report the wallet in euros. The amounts were always US dollars; `currency` now says `USD`.
+- **Renewal date:** `monthly_reset_at` is now when the monthly balance renews next, in UTC. Before, it was the start of the current month. It is `null` when there is no renewal ahead.
+</Update>
+
 <Update label="December 1, 2026" tags={["API", "MCP"]}>
 ## Funnel pages: step links, order forms and reading a page back
 
