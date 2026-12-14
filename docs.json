@@ -698,6 +698,7 @@
                 "pages": [
                   "GET /ads/ad-sets",
                   "GET /ads/ad-sets/{id}",
+                  "PATCH /ads/ad-sets/{id}",
                   "DELETE /ads/ad-sets/{id}",
                   "POST /ads/ad-sets/{id}/pause",
                   "POST /ads/ad-sets/{id}/resume",

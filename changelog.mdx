@@ -17,6 +17,8 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **Several texts:** single image ads take up to 5 `headlines`, `primary_texts` and `descriptions` each, for Meta to test.
 - **Changing an ad:** `PATCH /ads/ads/{id}` changes the image, video, story version, texts, button or link of an ad that exists. Send only what changes; the rest stays.
 - **Reading an ad:** `GET /ads/ads/{id}` now returns what a Meta ad shows right now (media, story version, every text, button, link), its own on / off switch and a preview link. An ad no longer reads `draft` while Meta reviews a change.
+- **Campaign budget or ad set budget:** `PATCH /ads/campaigns/{id}` takes `budget_level` to move a Meta budget between the campaign and its ad sets, `POST /ads/campaigns` takes it for a new one, and campaigns return it. The new `PATCH /ads/ad-sets/{id}` changes an ad set's name and budget.
+- **Currencies without cents:** Meta budgets in currencies such as JPY and HUF were read 100 times too small and a budget change was sent 100 times too large. Both are right now; amounts correct themselves at the next sync.
 - **Meta media library:** `GET /ads/media` lists the images and videos of an ad account, `POST /ads/media` saves one there. Their `media_id` works in every ads call, also in `POST /ads/campaigns`.
 - **Videos:** a video without a cover now gets Meta's own, and an ad waits until Meta has processed its video.
 - **Files from a computer:** `POST /media/upload-links` gives a page where a person drops images and videos, for AI assistants that cannot send files. `GET /media/upload-links/{id}` lists what arrived, ready to use in ads and posts.
