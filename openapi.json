@@ -34729,7 +34729,7 @@
         "tags": [
           "Ads"
         ],
-        "description": "Update name and/or budget. At most 4 budget changes per hour per campaign (a Meta limit): past that, a budget change answers 429 `EDIT_COOLDOWN`. Requires scope `ads:write`.",
+        "description": "Update the name, the budget and the start and end date. Dates are whole days in the ad account's time zone; on Meta they are set on every ad set of the campaign (up to 25). Changing a date never turns a paused campaign on. At most 4 budget changes per hour per campaign (a Meta limit): past that, a budget change answers 429 `EDIT_COOLDOWN`. Requires scope `ads:write`.",
         "parameters": [
           {
             "name": "id",
@@ -34754,6 +34754,16 @@
                   "budget_amount": {
                     "type": "number",
                     "example": 75
+                  },
+                  "start_date": {
+                    "type": "string",
+                    "example": "2026-12-20",
+                    "description": "YYYY-MM-DD. Today or earlier starts as soon as the campaign is on. Once an ad set has started, Meta no longer moves its start."
+                  },
+                  "end_date": {
+                    "type": "string",
+                    "example": "2026-12-31",
+                    "description": "YYYY-MM-DD, the last day it runs. Empty removes the end date (not with a lifetime budget)."
                   }
                 }
               }
@@ -35032,7 +35042,7 @@
         "x-scopes": [
           "ads:write"
         ],
-        "description": "A campaign edited in the last 72 hours is in its learning phase, which pausing or resuming restarts, so the call answers 429 `EDIT_COOLDOWN` (with `error.details.hours_remaining`) unless `confirm_cooldown` is true. Requires scope `ads:write`."
+        "description": "Turns on the campaign only. Ads show and spend only when the campaign, the ad set and the ad are all on: a campaign created through this API starts with all three paused, so also call `POST /ads/ad-sets/{id}/resume` and `POST /ads/ads/{id}/resume` (their ids appear after `POST /ads/sync`). A campaign edited in the last 72 hours is in its learning phase, which pausing or resuming restarts, so the call answers 429 `EDIT_COOLDOWN` (with `error.details.hours_remaining`) unless `confirm_cooldown` is true. Requires scope `ads:write`."
       }
     },
     "/ads/campaigns/{id}/duplicate": {
