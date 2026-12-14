@@ -700,7 +700,9 @@
                   "POST /ads/ad-sets/{id}/pause",
                   "POST /ads/ad-sets/{id}/resume",
                   "POST /ads/ad-sets/{id}/duplicate",
-                  "POST /ads/ad-sets/{id}/archive"
+                  "POST /ads/ad-sets/{id}/archive",
+                  "POST /ads/ad-sets/{id}/ads",
+                  "GET /ads/launches/{id}"
                 ]
               },
               {
