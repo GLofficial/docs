@@ -11,6 +11,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **Paused on Meta:** `POST /ads/campaigns` with `platform: meta` and a `page_id` creates the campaign, ad set and ad paused, so nothing is spent until you turn them on. This was already so but not documented. Send `status: ACTIVE` to start at once.
 - **Pause and resume:** on a Meta campaign created through the API, both could answer `updated` without reaching Meta until the next sync. They now work at once.
+- **Pixels, lead forms and audiences:** `GET /ads/pixels`, `/ads/lead-forms` and `/ads/audiences` now also return the platform's own id (`platform_pixel_id`, `platform_form_id`, `platform_audience_id`). Creating a campaign accepts either id for the pixel and the lead form, and refuses an unknown one before anything is created on Meta.
 - **Drafts:** without a `page_id`, the call answered `draft` with `id: 0` and saved nothing. The draft is now saved and its real `id` returned, with a `warnings` line that nothing is on the ad platform yet. A draft that cannot be saved answers `500 INTERNAL_ERROR`.
 - **Other platforms:** `launch: true` no longer marks a campaign as active. Google, TikTok and LinkedIn campaigns created through the API are always drafts.
 </Update>
