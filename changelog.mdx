@@ -18,6 +18,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **Changing an ad:** `PATCH /ads/ads/{id}` changes the image, video, story version, texts, button or link of an ad that exists. Send only what changes; the rest stays.
 - **Meta media library:** `GET /ads/media` lists the images and videos of an ad account, `POST /ads/media` saves one there. Their `media_id` works in every ads call, also in `POST /ads/campaigns`.
 - **Videos:** a video without a cover now gets Meta's own, and an ad waits until Meta has processed its video.
+- **Files from a computer:** `POST /media/upload-links` gives a page where a person drops images and videos, for AI assistants that cannot send files. `GET /media/upload-links/{id}` lists what arrived, ready to use in ads and posts.
 - **Drafts:** without a `page_id`, the call answered `draft` with `id: 0` and saved nothing. The draft is now saved and its real `id` returned, with a `warnings` line that nothing is on the ad platform yet. A draft that cannot be saved answers `500 INTERNAL_ERROR`.
 - **Other platforms:** `launch: true` no longer marks a campaign as active. Google, TikTok and LinkedIn campaigns created through the API are always drafts.
 </Update>
