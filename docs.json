@@ -644,8 +644,6 @@
               {
                 "group": "Media",
                 "pages": [
-                  "POST /media/upload-links",
-                  "GET /media/upload-links/{id}",
                   "POST /media/upload-url",
                   "POST /media/upload-direct",
                   "POST /media/{media_id}/confirm",
