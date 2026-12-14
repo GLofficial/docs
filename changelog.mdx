@@ -16,6 +16,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **More ads in an ad set:** the new `POST /ads/ad-sets/{id}/ads` adds up to 10 ads to an existing Meta ad set, each with its own image, video or carousel, texts, button and link, and an optional story version. They are paused by default. `GET /ads/launches/{id}` shows each ad, or why it failed.
 - **Several texts:** single image ads take up to 5 `headlines`, `primary_texts` and `descriptions` each, for Meta to test.
 - **Changing an ad:** `PATCH /ads/ads/{id}` changes the image, video, story version, texts, button or link of an ad that exists. Send only what changes; the rest stays.
+- **Reading an ad:** `GET /ads/ads/{id}` now returns what a Meta ad shows right now (media, story version, every text, button, link), its own on / off switch and a preview link. An ad no longer reads `draft` while Meta reviews a change.
 - **Meta media library:** `GET /ads/media` lists the images and videos of an ad account, `POST /ads/media` saves one there. Their `media_id` works in every ads call, also in `POST /ads/campaigns`.
 - **Videos:** a video without a cover now gets Meta's own, and an ad waits until Meta has processed its video.
 - **Files from a computer:** `POST /media/upload-links` gives a page where a person drops images and videos, for AI assistants that cannot send files. `GET /media/upload-links/{id}` lists what arrived, ready to use in ads and posts.
