@@ -6,6 +6,15 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 14, 2026" tags={["API", "MCP"]}>
+## Creating ad campaigns: paused by default, drafts are really saved
+
+- **Paused on Meta:** `POST /ads/campaigns` with `platform: meta` and a `page_id` creates the campaign, ad set and ad paused, so nothing is spent until you turn them on. This was already so but not documented. Send `status: ACTIVE` to start at once.
+- **Pause and resume:** on a Meta campaign created through the API, both could answer `updated` without reaching Meta until the next sync. They now work at once.
+- **Drafts:** without a `page_id`, the call answered `draft` with `id: 0` and saved nothing. The draft is now saved and its real `id` returned, with a `warnings` line that nothing is on the ad platform yet. A draft that cannot be saved answers `500 INTERNAL_ERROR`.
+- **Other platforms:** `launch: true` no longer marks a campaign as active. Google, TikTok and LinkedIn campaigns created through the API are always drafts.
+</Update>
+
 <Update label="December 10, 2026" tags={["API", "MCP"]}>
 ## Wallet balance: dollars and the next renewal date
 
