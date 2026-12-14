@@ -710,6 +710,7 @@
                 "pages": [
                   "GET /ads/ads",
                   "GET /ads/ads/{id}",
+                  "PATCH /ads/ads/{id}",
                   "DELETE /ads/ads/{id}",
                   "POST /ads/ads/{id}/pause",
                   "POST /ads/ads/{id}/resume",
@@ -737,6 +738,8 @@
                 "pages": [
                   "GET /ads/creatives",
                   "POST /ads/creatives",
+                  "GET /ads/media",
+                  "POST /ads/media",
                   "PATCH /ads/creatives/{id}",
                   "DELETE /ads/creatives/{id}"
                 ]
