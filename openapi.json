@@ -35772,6 +35772,61 @@
                         "platform": {
                           "type": "string",
                           "example": "meta"
+                        },
+                        "targeting": {
+                          "type": [
+                            "object",
+                            "null"
+                          ],
+                          "additionalProperties": true,
+                          "description": "Meta ad sets only, like every field below. In Meta's own format.",
+                          "example": {
+                            "geo_locations": {
+                              "countries": [
+                                "GR"
+                              ]
+                            },
+                            "age_min": 25,
+                            "age_max": 55
+                          }
+                        },
+                        "bid_amount": {
+                          "type": [
+                            "number",
+                            "null"
+                          ],
+                          "example": null,
+                          "description": "The cap, in the ad account's currency."
+                        },
+                        "optimization_goal": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "offsite_conversions"
+                        },
+                        "on": {
+                          "type": [
+                            "boolean",
+                            "null"
+                          ],
+                          "example": false,
+                          "description": "The ad set's own on / off switch."
+                        },
+                        "meta_status": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": "campaign_paused"
+                        },
+                        "live_note": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "example": null,
+                          "description": "Why the fields above are empty."
                         }
                       }
                     },
@@ -35790,7 +35845,7 @@
         "x-scopes": [
           "ads:read"
         ],
-        "description": "Requires scope `ads:read`."
+        "description": "One ad set with its results. For a Meta ad set it also reads who it reaches and how it bids right now, so you can confirm a change. Requires scope `ads:read`."
       },
       "delete": {
         "summary": "Delete an ad set",
@@ -35860,7 +35915,7 @@
         "tags": [
           "Ads"
         ],
-        "description": "Changes the name and / or the budget of a Meta ad set. Only an ad set with its own budget takes `budget_amount`; a daily budget stays daily and a lifetime one lifetime. When the campaign holds the budget, change it with `PATCH /ads/campaigns/{id}`. Dates are changed on the campaign too. At most 4 budget changes an hour. Requires scope `ads:write`.",
+        "description": "Changes a Meta ad set: its name, budget, who it reaches, where it shows and how it bids. Send only what should change; everything else, also what was set up in Ads Manager, stays. The ad set stays on or off as it is.\n\n- **Budget:** only an ad set with its own budget takes `budget_amount`. When the campaign holds the budget, change it with `PATCH /ads/campaigns/{id}`. At most 4 budget changes an hour.\n- **Targeting:** each part you send replaces that part. An empty list removes it. Places are countries only. Something Meta does not know is refused, and then nothing is changed.\n- **Bidding:** when the campaign holds the budget, all its ad sets share one `bid_strategy`, so it can be changed here only if this is the campaign's only ad set.\n\nChanging a running ad set can start its learning phase again. Read `GET /ads/ad-sets/{id}` afterwards to confirm. Dates are changed on the campaign. Requires scope `ads:write`.",
         "parameters": [
           {
             "name": "id",
@@ -35887,6 +35942,159 @@
                     "type": "number",
                     "example": 20,
                     "description": "In the ad account's currency."
+                  },
+                  "targeting": {
+                    "type": "object",
+                    "description": "Only the parts to change.",
+                    "properties": {
+                      "locations": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "Greece",
+                          "Cyprus"
+                        ],
+                        "description": "Countries, by name or two-letter code. Replaces every place the ad set has now."
+                      },
+                      "age_min": {
+                        "type": "integer",
+                        "example": 25,
+                        "description": "18 to 65."
+                      },
+                      "age_max": {
+                        "type": "integer",
+                        "example": 55,
+                        "description": "18 to 65; 65 means 65 and over."
+                      },
+                      "gender": {
+                        "type": "string",
+                        "enum": [
+                          "all",
+                          "male",
+                          "female"
+                        ],
+                        "example": "all"
+                      },
+                      "languages": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "Greek"
+                        ],
+                        "description": "Empty list: all languages."
+                      },
+                      "interests": {
+                        "type": "array",
+                        "items": {
+                          "anyOf": [
+                            {
+                              "type": "string"
+                            },
+                            {
+                              "type": "object",
+                              "properties": {
+                                "id": {
+                                  "type": "string"
+                                },
+                                "name": {
+                                  "type": "string"
+                                }
+                              }
+                            }
+                          ]
+                        },
+                        "example": [
+                          "Digital marketing"
+                        ],
+                        "description": "Names, or {id, name} from `GET /ads/targeting-search`. Empty list: none."
+                      },
+                      "devices": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "mobile"
+                        ],
+                        "description": "`desktop`, `mobile`, `tablet`. Empty list: all."
+                      },
+                      "custom_audiences": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "23840000000000001"
+                        ],
+                        "description": "Reach only these saved audiences: `platform_audience_id` from `GET /ads/audiences`. Empty list: none."
+                      },
+                      "excluded_custom_audiences": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "example": [
+                          "23840000000000002"
+                        ],
+                        "description": "Never reach these saved audiences. Empty list: none."
+                      },
+                      "advantage_audience": {
+                        "type": "boolean",
+                        "example": false,
+                        "description": "Advantage+ audience. When on, Meta treats ages, gender and interests as suggestions."
+                      }
+                    }
+                  },
+                  "placements": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "enum": [
+                        "fb_feed",
+                        "ig_feed",
+                        "fb_stories",
+                        "fb_reels",
+                        "ig_explore",
+                        "audience_network",
+                        "messenger",
+                        "marketplace",
+                        "right_column",
+                        "search",
+                        "video_feeds"
+                      ]
+                    },
+                    "example": [
+                      "fb_feed",
+                      "ig_feed",
+                      "fb_stories"
+                    ],
+                    "description": "Where the ads show. Replaces the placements it has now. Empty list: Meta's automatic placements."
+                  },
+                  "bid_strategy": {
+                    "type": "string",
+                    "enum": [
+                      "highest_volume",
+                      "highest_value",
+                      "cost_cap",
+                      "bid_cap",
+                      "roas_goal"
+                    ],
+                    "example": "cost_cap",
+                    "description": "`cost_cap` and `bid_cap` need `bid_amount`; `roas_goal` needs `roas_target`. `roas_goal` and `highest_value` need a pixel tracking purchases."
+                  },
+                  "bid_amount": {
+                    "type": "number",
+                    "example": 7.5,
+                    "description": "In the ad account's currency. Alone, it changes the amount of the cap the ad set has."
+                  },
+                  "roas_target": {
+                    "type": "number",
+                    "example": 2,
+                    "description": "2 means twice the ad spend back."
                   }
                 }
               }
@@ -35913,6 +36121,12 @@
                         "updated": {
                           "type": "boolean",
                           "example": true
+                        },
+                        "warnings": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
                         }
                       }
                     },
