@@ -15,6 +15,11 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `placements` in the names `PATCH` takes, so they can be sent back as they were, and `other_placements` when it also shows elsewhere.
 - **Waits:** a budget change past 4 an hour, and moving a campaign budget sooner than Meta allows, answer 429 `EDIT_COOLDOWN` with `error.details.retry_after` in seconds and a `Retry-After` header. Moving the budget too soon used to answer 422.
 - **Saved audiences:** `GET /ads/audiences` says each one's `ad_account_id` and takes `ad_account_id` to list one ad account's.
+
+## Automations follow the permissions of the person behind the key
+
+- **New error code `STEP_PERMISSION_DENIED` (HTTP `403`)** from `POST /automations/{id}/activate`, `/duplicate` and `/versions/{version}/restore`, when the person who created the key may not set up some steps, for example deleting contacts or sending them to a webhook. `error.message` names each step and the permission it needs, `details.steps` lists them. Nothing is changed. See [Errors](/guides/errors).
+- Owners, and admins with every permission, see no difference. Automations that already run keep running.
 </Update>
 
 <Update label="December 14, 2026" tags={["API", "MCP"]}>
