@@ -18,6 +18,12 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **Sitelinks:** `POST /ads/ad-sets/{id}/ads` and `PATCH /ads/ads/{id}` take `sitelinks`, up to 4 links with their own labels (at most 60 characters), on single image or video ads. `PATCH` replaces them, an empty list removes them, leaving it out keeps them. `GET /ads/ads/{id}` shows them.
 - **Facebook Pages:** the new `GET /ads/pages` lists the Pages an ad account can advertise for, with each one's Instagram account: the `page_id` and `instagram_user_id` the ads calls take.
 
+## Ads: changes through the API wait their turn
+
+- **One at a time, 30 in 5 minutes:** changes to an ad account through the API or MCP go one at a time, and at most 30 in any 5 minutes per ad account. A call counts once, however much it changes. See [Ad changes](/guides/rate-limiting#ad-changes).
+- **New error code `AD_ACCOUNT_RATE_LIMITED` (HTTP `429`)** with `error.details.retry_after` in seconds, `error.details.reason` (`busy`, `api_change_cap` or `platform_limit`) and a `Retry-After` header. When Meta asks us to slow down for an ad account, ads calls for it now answer this code too, instead of `422` `UPDATE_FAILED` or `ACTION_FAILED`.
+- **Reads:** ad reads now count toward Meta's limit for the account, as changes already did, so a long run of reads slows down before Meta pauses the account.
+
 ## Automations follow the permissions of the person behind the key
 
 - **New error code `STEP_PERMISSION_DENIED` (HTTP `403`)** from `POST /automations/{id}/activate`, `/duplicate` and `/versions/{version}/restore`, when the person who created the key may not set up some steps, for example deleting contacts or sending them to a webhook. `error.message` names each step and the permission it needs, `details.steps` lists them. Nothing is changed. See [Errors](/guides/errors).
