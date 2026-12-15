@@ -58,6 +58,7 @@ Ad changes made through the API or MCP are paced per ad account, so a script or 
 
 - **One at a time.** While one call is changing an ad account, the next call that changes it is answered with `Retry-After: 15`.
 - **At most 30 changes in any 5 minutes** per ad account. A call counts once, however much it changes: creating a campaign with its ad set and ad is one change, and so is adding several ads to an ad set. Reads are not counted here.
+- **Ads that are created in the background** (`POST /ads/ad-sets/{id}/ads`, a content change with `PATCH /ads/ads/{id}`) count when the call is made. They are then created at a steady pace within Meta's limit, while the next call may already start: read `GET /ads/launches/{id}` until it is finished before changing the same ads again.
 - **The ad platform's own limit.** When Meta asks us to slow down for an ad account, calls for that account are answered with how long it asked us to wait. Reads count toward Meta's limit as well as changes.
 
 All three answer `429` with code `AD_ACCOUNT_RATE_LIMITED`, a `Retry-After` header and `error.details.retry_after` in seconds. `error.details.reason` says which it was: `busy`, `api_change_cap` or `platform_limit`. Wait that many seconds, then try once more. Changes made by people in the app are not paced this way.
