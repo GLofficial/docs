@@ -12,7 +12,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **Placements:** `PATCH /ads/ad-sets/{id}` and new campaigns take `ig_stories` and `ig_reels` for Instagram Stories and Reels. `fb_stories` and `fb_reels` are Facebook's.
 - **Lists:** `GET /ads/campaigns`, `/ads/ad-sets` and `/ads/ads` take `ad_account_id`; ad sets also `campaign_id`, ads `campaign_id` and `ad_set_id`. They come newest first (campaigns brought in by a sync by start date), and every row says its `ad_account_id`.
 - **ROAS goal:** on an ad set whose campaign holds the budget, a switch to `roas_goal` is refused at once with what to do instead. Meta does not allow that switch on such a campaign.
-- **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `placements` in the names `PATCH` takes, so they can be sent back as they were, and `other_placements` when it also shows elsewhere.
+- **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `placements` in the names `PATCH` takes, so they can be sent back as they were, and `other_placements` when it also shows elsewhere. It also returns `languages`: each language's number with its name, such as `{"id": 39, "name": "Greek"}`.
 - **Waits:** a budget change past 4 an hour, and moving a campaign budget sooner than Meta allows, answer 429 `EDIT_COOLDOWN` with `error.details.retry_after` in seconds and a `Retry-After` header. Moving the budget too soon used to answer 422.
 - **Saved audiences:** `GET /ads/audiences` says each one's `ad_account_id` and takes `ad_account_id` to list one ad account's.
 
