@@ -10,8 +10,9 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 ## Ads: Instagram Stories and Reels, narrower lists
 
 - **Placements:** `PATCH /ads/ad-sets/{id}` and new campaigns take `ig_stories` and `ig_reels` for Instagram Stories and Reels. `fb_stories` and `fb_reels` are Facebook's.
-- **Lists:** `GET /ads/campaigns`, `/ads/ad-sets` and `/ads/ads` take `ad_account_id`; ad sets also `campaign_id`, ads `campaign_id` and `ad_set_id`. They come newest first.
+- **Lists:** `GET /ads/campaigns`, `/ads/ad-sets` and `/ads/ads` take `ad_account_id`; ad sets also `campaign_id`, ads `campaign_id` and `ad_set_id`. They come newest first (campaigns brought in by a sync by start date), and every row says its `ad_account_id`.
 - **ROAS goal:** on an ad set whose campaign holds the budget, a switch to `roas_goal` is refused at once with what to do instead. Meta does not allow that switch on such a campaign.
+- **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `placements` in the names `PATCH` takes, so they can be sent back as they were, and `other_placements` when it also shows elsewhere.
 </Update>
 
 <Update label="December 14, 2026" tags={["API", "MCP"]}>
