@@ -6,6 +6,14 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 15, 2026" tags={["API", "MCP"]}>
+## Ads: Instagram Stories and Reels, narrower lists
+
+- **Placements:** `PATCH /ads/ad-sets/{id}` and new campaigns take `ig_stories` and `ig_reels` for Instagram Stories and Reels. `fb_stories` and `fb_reels` are Facebook's.
+- **Lists:** `GET /ads/campaigns`, `/ads/ad-sets` and `/ads/ads` take `ad_account_id`; ad sets also `campaign_id`, ads `campaign_id` and `ad_set_id`. They come newest first.
+- **ROAS goal:** on an ad set whose campaign holds the budget, a switch to `roas_goal` is refused at once with what to do instead. Meta does not allow that switch on such a campaign.
+</Update>
+
 <Update label="December 14, 2026" tags={["API", "MCP"]}>
 ## Creating ad campaigns: paused by default, drafts are really saved
 
