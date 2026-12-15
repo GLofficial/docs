@@ -15,6 +15,8 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `placements` in the names `PATCH` takes, so they can be sent back as they were, and `other_placements` when it also shows elsewhere. It also returns `languages`: each language's number with its name, such as `{"id": 39, "name": "Greek"}`.
 - **Waits:** a budget change past 4 an hour, and moving a campaign budget sooner than Meta allows, answer 429 `EDIT_COOLDOWN` with `error.details.retry_after` in seconds and a `Retry-After` header. Moving the budget too soon used to answer 422.
 - **Saved audiences:** `GET /ads/audiences` says each one's `ad_account_id` and takes `ad_account_id` to list one ad account's.
+- **Sitelinks:** `POST /ads/ad-sets/{id}/ads` and `PATCH /ads/ads/{id}` take `sitelinks`, up to 4 links with their own labels, on single image or video ads. `PATCH` replaces them, an empty list removes them, leaving it out keeps them. `GET /ads/ads/{id}` shows them.
+- **Facebook Pages:** the new `GET /ads/pages` lists the Pages an ad account can advertise for, with each one's Instagram account: the `page_id` and `instagram_user_id` the ads calls take.
 
 ## Automations follow the permissions of the person behind the key
 
