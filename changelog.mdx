@@ -13,6 +13,12 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **The caps from the table apply:** Facebook 100, Threads 250, Pinterest 25, LinkedIn 50 and 50 for every platform not listed. Two rows changed: TikTok is 15 in all (photos and videos together) and YouTube is 10.
 - **No limit across accounts:** the limit of 50 posts a day per person across all accounts is gone.
 
+## TikTok: every post checks the account's own TikTok settings
+
+- **Before each TikTok post** the account's settings are read from TikTok, as TikTok requires. A post stops with a plain message when TikTok says the account cannot post right now, and a `visibility` TikTok does not offer the account fails with the choices it does offer. Switched-off comments, duets and stitches stay off. See [TikTok](/platforms/tiktok).
+- **New `visibility: followers`** for private TikTok accounts, which offer followers instead of everyone.
+- **`GET /social/accounts/{account_id}/tiktok/creator-info`** now returns `can_post`, and answers `429 PLATFORM_RATE_LIMITED` when the account cannot post right now.
+
 ## Post edits follow the workspace's approval rule
 
 - **Editing a post:** in a workspace that needs posts approved, `PATCH /social/posts/{post_id}` by someone who may not approve posts saves the edit as waiting for approval when the post is scheduled, gets a `scheduled_time`, or was already approved, as an edit in the app does. An approved post moved to another time only, and a draft that stays a draft, are saved as usual. The answer carries `approval_required: true` and a `message`, and the workspace's reviewers are told.

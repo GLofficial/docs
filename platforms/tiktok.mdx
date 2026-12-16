@@ -15,4 +15,12 @@ description: "TikTok support in the SmartlyQ API: limits, post types, capabiliti
 
 **Requires media** - an image or a video; a post without one is refused with `422 VALIDATION_ERROR`. Images publish as a photo post. With `platform_options.tiktok.type: "photo"` the post takes images only.
 
+**TikTok's settings for the account are read before every post**, as TikTok requires:
+
+- When TikTok says the account cannot post right now (it posted too much through apps today, it is blocked from posting, or TikTok takes no more accounts through the app today), the post fails with a message saying so and is not retried on its own.
+- `visibility` must be one TikTok offers that account. A private account offers `followers` instead of `public`. Any other choice fails the post with the choices it does have.
+- Comments, duets and stitches the account switched off stay off, whatever `allow_comments`, `allow_duet` or `allow_stitch` say.
+
+`GET /v1/social/accounts/{account_id}/tiktok/creator-info` returns the same settings (privacy choices, switched-off interactions, longest video) so you can show them before posting; it answers `429 PLATFORM_RATE_LIMITED` when the account cannot post right now.
+
 See [all platforms](/platforms) for the capability matrix and media rules.
