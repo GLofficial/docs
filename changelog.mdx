@@ -6,12 +6,19 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
-<Update label="December 16, 2026" tags={["API"]}>
+<Update label="December 16, 2026" tags={["API", "MCP"]}>
 ## Posting caps are counted per account
 
 - **Per account, whoever posts:** each connected account's cap now counts every post sent to it in the last 24 hours, by anyone in the workspace. Before, the caps were counted per person and platform, so one person with several accounts of a platform shared one cap. See [Posting caps](/guides/rate-limiting#posting-caps).
 - **The caps from the table apply:** Facebook 100, Threads 250, Pinterest 25, LinkedIn 50 and 50 for every platform not listed. Two rows changed: TikTok is 15 in all (photos and videos together) and YouTube is 10.
 - **No limit across accounts:** the limit of 50 posts a day per person across all accounts is gone.
+
+## Post edits follow the workspace's approval rule
+
+- **Editing a post:** in a workspace that needs posts approved, `PATCH /social/posts/{post_id}` by someone who may not approve posts saves the edit as waiting for approval when the post is scheduled, gets a `scheduled_time`, or was already approved, as an edit in the app does. An approved post moved to another time only, and a draft that stays a draft, are saved as usual. The answer carries `approval_required: true` and a `message`, and the workspace's reviewers are told.
+- **Published posts:** in such a workspace, `POST /social/posts/{post_id}/edit` and `/update-metadata` are for people who may approve posts. Anyone else gets the new error code `APPROVAL_REQUIRED` (HTTP `403`) and nothing changes. See [Errors](/guides/errors).
+- **Repeating posts:** in such a workspace, `POST /social/posts/schedule` with `recycle` is for people who may approve posts too, as a repeating series in the app is. Anyone else gets `APPROVAL_REQUIRED` and nothing is created; without `recycle` the post is sent for approval.
+- **Fix:** `POST /social/posts/{post_id}/edit` and `/update-metadata` now work on partly published posts. They answered `409` before.
 </Update>
 
 <Update label="December 15, 2026" tags={["API", "MCP"]}>
