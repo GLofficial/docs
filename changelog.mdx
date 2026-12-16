@@ -19,6 +19,11 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **New `visibility: followers`** for private TikTok accounts, which offer followers instead of everyone.
 - **`GET /social/accounts/{account_id}/tiktok/creator-info`** now returns `can_post`, and answers `429 PLATFORM_RATE_LIMITED` when the account cannot post right now.
 
+## Instagram: the account's own posting limit is checked
+
+- **Before each Instagram post** the account's posting limit is read from Instagram, which allows a set number of posts per account in any 24 hours. When it is used up, the post stops with a plain message instead of being sent. Before, the limit was read wrongly and never stopped a post.
+- **`GET /social/accounts/{account_id}/instagram/publishing-limit`** now returns Instagram's real numbers. Before, it showed 100 of 100 left for every account. When Instagram does not return the numbers, it answers an error instead.
+
 ## Post edits follow the workspace's approval rule
 
 - **Editing a post:** in a workspace that needs posts approved, `PATCH /social/posts/{post_id}` by someone who may not approve posts saves the edit as waiting for approval when the post is scheduled, gets a `scheduled_time`, or was already approved, as an edit in the app does. An approved post moved to another time only, and a draft that stays a draft, are saved as usual. The answer carries `approval_required: true` and a `message`, and the workspace's reviewers are told.
