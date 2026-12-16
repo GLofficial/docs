@@ -6,6 +6,14 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 16, 2026" tags={["API"]}>
+## Posting caps are counted per account
+
+- **Per account, whoever posts:** each connected account's cap now counts every post sent to it in the last 24 hours, by anyone in the workspace. Before, the caps were counted per person and platform, so one person with several accounts of a platform shared one cap. See [Posting caps](/guides/rate-limiting#posting-caps).
+- **The caps from the table apply:** Facebook 100, Threads 250, Pinterest 25, LinkedIn 50 and 50 for every platform not listed. Two rows changed: TikTok is 15 in all (photos and videos together) and YouTube is 10.
+- **No limit across accounts:** the limit of 50 posts a day per person across all accounts is gone.
+</Update>
+
 <Update label="December 15, 2026" tags={["API", "MCP"]}>
 ## Ads: Instagram Stories and Reels, narrower lists
 
