@@ -7,6 +7,11 @@ icon: "clock-rotate-left"
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
+## A post over the hourly limit waits as scheduled
+
+- **Scheduled posts:** a post that only the 25-posts-an-hour limit per account stops now goes back to `scheduled`, with `scheduled_time` moved to when the hour frees, and is published then. Before, it read `failed` until the automatic retry sent it, and a `post.failed` webhook was sent. See [Posting caps](/guides/rate-limiting#posting-caps).
+- **Partly published posts** keep the automatic retry of the held accounts.
+
 ## Ads: the display link
 
 - **New ads:** `POST /ads/ad-sets/{id}/ads` takes `display_link`, the short address shown on the ad instead of the link (at most 100 characters), for all ads of the call. Video ads without a story version show none.
