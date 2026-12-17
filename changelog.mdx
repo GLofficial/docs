@@ -6,6 +6,14 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 17, 2026" tags={["API", "MCP"]}>
+## Ads: the display link
+
+- **New ads:** `POST /ads/ad-sets/{id}/ads` takes `display_link`, the short address shown on the ad instead of the link (at most 100 characters), for all ads of the call. Video ads without a story version show none.
+- **Changing an ad:** `PATCH /ads/ads/{id}` takes `display_link`: it replaces the one shown, an empty string removes it, leaving it out keeps it.
+- **Reading an ad:** `GET /ads/ads/{id}` returns `display_link`.
+</Update>
+
 <Update label="December 16, 2026" tags={["API", "MCP"]}>
 ## Posting caps are counted per account
 
