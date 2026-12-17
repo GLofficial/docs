@@ -9,7 +9,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
 ## Scheduling checks the daily cap
 
-- **New error `SCHEDULE_LIMIT_REACHED`** (`422`): `POST /social/posts` and `POST /social/posts/schedule` refuse a scheduled post when one of its accounts already has its daily cap of posts scheduled or sent in the 24 hours up to the scheduled time. Before, such posts were created and failed when they were due. `details` names the account and the cap. See [Errors](/guides/errors).
+- **New error `SCHEDULE_LIMIT_REACHED`** (`422`): `POST /social/posts` and `POST /social/posts/schedule` refuse a scheduled post when one of its accounts would go over its daily cap in any 24 hours that include the scheduled time (posts scheduled or sent before and after it count). `PATCH /social/posts/{post_id}` checks an edit that schedules, moves or re-targets a post the same way. Before, such posts were created and failed when they were due. `details` names the account and the cap. See [Errors](/guides/errors).
 
 ## A post over the hourly limit waits as scheduled
 
