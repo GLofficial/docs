@@ -687,6 +687,7 @@
                   "POST /ads/campaigns/{id}/pause",
                   "POST /ads/campaigns/{id}/resume",
                   "POST /ads/campaigns/{id}/duplicate",
+                  "POST /ads/campaigns/{id}/ad-sets",
                   "POST /ads/campaigns/{id}/archive",
                   "POST /ads/campaigns/bulk-status"
                 ]
@@ -750,6 +751,7 @@
                 "pages": [
                   "GET /ads/accounts",
                   "GET /ads/accounts/diagnostics",
+                  "GET /ads/pages",
                   "GET /ads/audit-log"
                 ]
               },

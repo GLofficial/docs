@@ -12,6 +12,10 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **New ads:** `POST /ads/ad-sets/{id}/ads` takes `display_link`, the short address shown on the ad instead of the link (at most 100 characters), for all ads of the call. Video ads without a story version show none.
 - **Changing an ad:** `PATCH /ads/ads/{id}` takes `display_link`: it replaces the one shown, an empty string removes it, leaving it out keeps it.
 - **Reading an ad:** `GET /ads/ads/{id}` returns `display_link`.
+
+## Ads: add an ad set to a campaign
+
+- **New `POST /ads/campaigns/{id}/ad-sets`:** adds an ad set to a Meta campaign, paused. It starts from one of the campaign's ad sets (`from_ad_set_id`), with or without its ads (`copy_ads`, up to 3), and takes a new `name` and any changes to its audience, placements, bidding and budget in the same call.
 </Update>
 
 <Update label="December 16, 2026" tags={["API", "MCP"]}>
