@@ -1,0 +1,72 @@
+---
+title: "Claude connector"
+icon: "comments"
+description: "Connect SmartlyQ to Claude and plan, publish and measure your social media posts from the conversation."
+---
+
+The SmartlyQ connector lets Claude work with your SmartlyQ account: write a post with you and publish or schedule it on the social accounts you connected in SmartlyQ, check your scheduled and failed posts, read your analytics, and reply to comments on your posts.
+
+<Info>
+**Connector URL**
+
+```
+https://mcp.smartlyq.com/claude
+```
+</Info>
+
+## Before you start
+
+- A SmartlyQ account on a **Pro plan or higher** (the connector uses the API, which requires Pro+).
+- At least one social account connected in SmartlyQ.
+- Claude on the web, Desktop or mobile.
+
+## Connect
+
+1. In Claude, open the connector directory, find **SmartlyQ** and select **Connect**. You can also add it yourself as a custom connector with the URL above.
+2. Sign in to SmartlyQ in the window that opens, pick the workspace and review the permissions Claude asks for.
+3. Select **Allow**. Claude can now use the SmartlyQ tools in your conversations.
+
+Claude asks only for the permissions its tools need: read and publish social posts (`social:read`, `social:write`), read analytics (`analytics:read`) and write text (`articles:write`).
+
+## What you can ask
+
+- "Which social accounts do I have connected?"
+- "Write a post about our new desk lamp and schedule it for tomorrow at 10:00 on my Facebook Page."
+- "What posts do I have scheduled this week? Did any fail?"
+- "How did my posts do this month?"
+- "Show me the latest comments on my posts and draft replies."
+- "Write an Instagram caption for a photo of a desk lamp."
+
+Claude shows you the exact text, media and accounts before it publishes a post or a reply, because those cannot be undone. Scheduled posts can still be edited or cancelled in SmartlyQ before they go out.
+
+## Tools
+
+| Tool | What it does | Scope |
+|------|--------------|-------|
+| `list_social_accounts` | List the social accounts you connected | `social:read` |
+| `list_account_groups` | List your saved groups of accounts | `social:read` |
+| `get_account_health` | Check whether a connected account still works | `social:read` |
+| `get_account_reconnect_url` | Get the page where you reconnect an account | `social:read` |
+| `list_community_authors` | List who may post in your community channel | `social:read` |
+| `get_community_limits` | Read your community channel's posting limits | `social:read` |
+| `create_social_post` | Publish a post now | `social:write` |
+| `schedule_social_post` | Schedule a post for later | `social:write` |
+| `list_social_posts` | List scheduled, published and failed posts | `social:read` |
+| `retry_social_post` | Publish a failed post again | `social:write` |
+| `list_comments` | Read comments on your posts | `social:read` |
+| `reply_to_comment` | Reply to a comment on your post | `social:write` |
+| `get_analytics_overview` | Overview of your accounts' performance | `analytics:read` |
+| `get_post_analytics` | Results per post | `analytics:read` |
+| `get_post_analytics_timeline` | How one post performed over time | `analytics:read` |
+| `generate_caption` | Write a caption for a social network | `social:write` |
+| `rewrite_content` | Rewrite your text | `articles:write` |
+
+Calls are billed like any other API call; see [Pricing](/pricing). For every SmartlyQ tool (content generation, SEO, CRM, calendar and more), connect the full [MCP server](/mcp-server) instead.
+
+## Disconnect
+
+Remove the connector in Claude's connector settings, or disconnect it in SmartlyQ under **Settings > Developer API > Connections**. Disconnecting in SmartlyQ revokes Claude's access at once; Claude must sign in again to reconnect.
+
+## Privacy and support
+
+The connector only works with the accounts and permissions you connected and approved in SmartlyQ, and it receives only what each tool needs. Read our [privacy policy](https://smartlyq.com/legal/privacy). Questions or problems: [contact us](https://smartlyq.com/contact).

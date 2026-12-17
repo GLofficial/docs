@@ -66,6 +66,7 @@
           "authentication",
           "ai-agents",
           "mcp-server",
+          "claude",
           {
             "group": "SDKs & CLI",
             "pages": [
