@@ -672,6 +672,7 @@
                 "group": "Analytics & Targeting",
                 "pages": [
                   "GET /ads/analytics",
+                  "GET /ads/results",
                   "GET /ads/targeting-search",
                   "GET /ads/pages/{page_id}/posts"
                 ]

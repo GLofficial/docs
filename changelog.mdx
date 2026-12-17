@@ -21,6 +21,10 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 ## Ads: add an ad set to a campaign
 
 - **New `POST /ads/campaigns/{id}/ad-sets`:** adds an ad set to a Meta campaign, paused. It starts from one of the campaign's ad sets (`from_ad_set_id`), with or without its ads (`copy_ads`, up to 3), and takes a new `name` and any changes to its audience, placements, bidding and budget in the same call.
+
+## Ads: results over any dates or all time
+
+- **New `GET /ads/results`:** a Meta ad account's ads, ad sets or campaigns ranked by sales value, purchases, spend, leads, ROAS, impressions or clicks, over any dates or all time (everything Meta keeps, up to 37 months), read live from Meta. The rows of `GET /ads/ads`, `/ad-sets` and `/campaigns` still carry the last 28 days.
 </Update>
 
 <Update label="December 16, 2026" tags={["API", "MCP"]}>
