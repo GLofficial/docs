@@ -36003,7 +36003,7 @@
                             "key": "1019"
                           }
                         ],
-                        "description": "Regions, cities and postcodes, from `GET /ads/targeting-search?type=places`. Replaces the ones it has now. A country item here sets the countries too. Empty list: none."
+                        "description": "Regions, cities and postcodes, from `GET /ads/targeting-search?type=places`. Replaces the ones it has now. Countries go in `locations`. Empty list: none."
                       },
                       "excluded_places": {
                         "type": "array",
@@ -36966,7 +36966,7 @@
                             "key": "1019"
                           }
                         ],
-                        "description": "Regions, cities and postcodes, from `GET /ads/targeting-search?type=places`. Replaces the ones it has now. A country item here sets the countries too. Empty list: none."
+                        "description": "Regions, cities and postcodes, from `GET /ads/targeting-search?type=places`. Replaces the ones it has now. Countries go in `locations`. Empty list: none."
                       },
                       "excluded_places": {
                         "type": "array",
@@ -49037,52 +49037,52 @@
       }
     },
     "schemas": {
-        "AdPlace": {
-          "type": "object",
-          "required": [
-            "type",
-            "key"
-          ],
-          "properties": {
-            "type": {
-              "type": "string",
-              "enum": [
-                "country",
-                "region",
-                "city",
-                "zip"
-              ]
-            },
-            "key": {
-              "type": "string",
-              "example": "689194",
-              "description": "A country's two-letter code (ES); Meta's number for a region or city; a postcode with its country (US:94304)."
-            },
-            "name": {
-              "type": "string",
-              "example": "Madrid",
-              "description": "In answers only; ignored when sent."
-            },
-            "in": {
-              "type": "string",
-              "example": "Comunidad de Madrid, ES",
-              "description": "In answers only: where it is."
-            },
-            "radius": {
-              "type": "integer",
-              "example": 25,
-              "description": "Cities only: also this far around the city, 17 to 80 km or 10 to 50 miles. Leave out for the city alone."
-            },
-            "distance_unit": {
-              "type": "string",
-              "enum": [
-                "kilometer",
-                "mile"
-              ],
-              "description": "Sent with `radius`."
-            }
+      "AdPlace": {
+        "type": "object",
+        "required": [
+          "type",
+          "key"
+        ],
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "country",
+              "region",
+              "city",
+              "zip"
+            ]
+          },
+          "key": {
+            "type": "string",
+            "example": "689194",
+            "description": "A country's two-letter code (ES); Meta's number for a region or city; a postcode with its country (US:94304)."
+          },
+          "name": {
+            "type": "string",
+            "example": "Madrid",
+            "description": "In answers only; ignored when sent."
+          },
+          "in": {
+            "type": "string",
+            "example": "Comunidad de Madrid, ES",
+            "description": "In answers only: where it is."
+          },
+          "radius": {
+            "type": "integer",
+            "example": 25,
+            "description": "Cities only: also this far around the city, 17 to 80 km or 10 to 50 miles. Leave out for the city alone."
+          },
+          "distance_unit": {
+            "type": "string",
+            "enum": [
+              "kilometer",
+              "mile"
+            ],
+            "description": "Sent with `radius`."
           }
-        },
+        }
+      },
       "WhatsAppSandboxSession": {
         "type": "object",
         "properties": {

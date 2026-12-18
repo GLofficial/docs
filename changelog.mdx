@@ -22,13 +22,13 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 ## Ads: regions, cities and postcodes
 
-- **New `targeting.places`** on `PATCH /ads/ad-sets/{id}` and `POST /ads/campaigns/{id}/ad-sets`: regions, cities (with 17 to 80 km or 10 to 50 miles around them) and postcodes, as `{type, key}` items.
+- **New `targeting.places`** on `PATCH /ads/ad-sets/{id}` and `POST /ads/campaigns/{id}/ad-sets`: regions, cities (with 17 to 80 km or 10 to 50 miles around them) and postcodes, as `{type, key}` items. Countries stay in `targeting.locations`.
 - **New `targeting.excluded_places`:** places to leave out, countries too, for example a city inside a country the ad set reaches. An empty list removes them.
 - **New `type=places` on `GET /ads/targeting-search`:** finds countries, regions, cities and postcodes from 2 characters, with the `type` and `key` these parts take.
 - **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `places` and `excluded_places` with their names.
 - **Changed:** `targeting.locations` now replaces the countries only. Before, it also removed the ad set's regions, cities, postcodes and places left out.
 - **Fix:** `POST /ads/campaigns/{id}/ad-sets` now sets the new ad set's name, audience, placements, bidding and budget in one change. Meta takes one change to a new ad set within 30 seconds, so a change sent after the name (audience, placements, bidding or budget) could be refused and the ad set kept the settings it was copied with.
-- **Meta's rate limits** now read "Meta is limiting changes right now. Try again in a few minutes." on the ads endpoints, instead of Meta's own error text.
+- **Meta's rate limits** now read "Meta is limiting requests right now. Try again in a few minutes." on the ads endpoints, instead of Meta's own error text.
 </Update>
 
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
