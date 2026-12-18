@@ -19,6 +19,14 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **New: `POST /seo/youtube-subtitles`**: a video's transcript line by line plus the whole text, optionally translated (`translate_to`).
 - All three need `seo:read` and are charged per use from the API wallet, like the other SEO calls. YouTube publishes no search volume.
 - **Every SEO answer now says what it cost:** the synchronous `/seo/*` calls return `usage` (`units`, `cost`, `balance_remaining`) like the other paid calls. Before, they left it out.
+
+## Ads: regions, cities and postcodes
+
+- **New `targeting.places`** on `PATCH /ads/ad-sets/{id}` and `POST /ads/campaigns/{id}/ad-sets`: regions, cities (with 17 to 80 km or 10 to 50 miles around them) and postcodes, as `{type, key}` items.
+- **New `targeting.excluded_places`:** places to leave out, countries too, for example a city inside a country the ad set reaches. An empty list removes them.
+- **New `type=places` on `GET /ads/targeting-search`:** finds countries, regions, cities and postcodes from 2 characters, with the `type` and `key` these parts take.
+- **Reading an ad set:** `GET /ads/ad-sets/{id}` returns `places` and `excluded_places` with their names.
+- **Changed:** `targeting.locations` now replaces the countries only. Before, it also removed the ad set's regions, cities, postcodes and places left out.
 </Update>
 
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
