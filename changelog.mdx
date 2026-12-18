@@ -6,6 +6,12 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 18, 2026" tags={["API", "MCP"]}>
+## YouTube: update videos uploaded outside SmartlyQ
+
+- **`POST /social/posts/{post_id}/update-metadata`** now also takes a YouTube video uploaded straight to YouTube, once `POST /social/posts/sync-external` imported it (it lists in `GET /social/posts?status=external&platform=youtube`). Title, description, tags, playlist and custom thumbnail, with the same limits as before. Before, these answered `409` because the post was not published through SmartlyQ. Text edits (`POST /social/posts/{post_id}/edit`) still need a post published through SmartlyQ.
+</Update>
+
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
 ## Scheduling checks the daily cap
 
