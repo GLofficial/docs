@@ -18,6 +18,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **New: `POST /seo/youtube-video`**: any public video's details, its tags included, with likes, comments, subscribers and which subtitles exist.
 - **New: `POST /seo/youtube-subtitles`**: a video's transcript line by line plus the whole text, optionally translated (`translate_to`).
 - All three need `seo:read` and are charged per use from the API wallet, like the other SEO calls. YouTube publishes no search volume.
+- **Every SEO answer now says what it cost:** the synchronous `/seo/*` calls return `usage` (`units`, `cost`, `balance_remaining`) like the other paid calls. Before, they left it out.
 </Update>
 
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
