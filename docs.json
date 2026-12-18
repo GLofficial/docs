@@ -447,6 +447,9 @@
                 "pages": [
                   "POST /seo/keyword-research",
                   "POST /seo/serp",
+                  "POST /seo/youtube-serp",
+                  "POST /seo/youtube-video",
+                  "POST /seo/youtube-subtitles",
                   "POST /seo/keyword-difficulty",
                   "POST /seo/ranked-keywords",
                   "POST /seo/domain-overview",

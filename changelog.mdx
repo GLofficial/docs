@@ -11,6 +11,13 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **`POST /social/posts/{post_id}/update-metadata`** now also takes a YouTube video uploaded straight to YouTube, once `POST /social/posts/sync-external` imported it (it lists in `GET /social/posts?status=external&platform=youtube`). Title, description, tags, playlist and custom thumbnail, with the same limits as before. Before, these answered `409` because the post was not published through SmartlyQ. Text edits (`POST /social/posts/{post_id}/edit`) still need a post published through SmartlyQ.
 - **New: `GET /social/posts/{post_id}/youtube-metadata`** (`social:read`) reads the video's current title, description, tags and settings live from YouTube, with the limits update-metadata accepts. Read it before a change: update-metadata replaces the tag list whole, so to add a tag send the current tags plus the new one.
+
+## YouTube SEO
+
+- **New: `POST /seo/youtube-serp`**: YouTube's own search results for a phrase (videos, channels, playlists, ads) with views, channel, length, publish date and a Shorts flag. Charged per block of 20 results, `depth` 20 to 100.
+- **New: `POST /seo/youtube-video`**: any public video's details, its tags included, with likes, comments, subscribers and which subtitles exist.
+- **New: `POST /seo/youtube-subtitles`**: a video's transcript line by line plus the whole text, optionally translated (`translate_to`).
+- All three need `seo:read` and are charged per use from the API wallet, like the other SEO calls. YouTube publishes no search volume.
 </Update>
 
 <Update label="December 17, 2026" tags={["API", "MCP"]}>
