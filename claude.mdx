@@ -26,7 +26,7 @@ https://mcp.smartlyq.com/claude
 2. Sign in to SmartlyQ in the window that opens, pick the workspace and review the permissions Claude asks for.
 3. Select **Allow**. Claude can now use the SmartlyQ tools in your conversations.
 
-Claude asks only for the permissions its tools need: read and publish social posts (`social:read`, `social:write`), read analytics (`analytics:read`) and write text (`articles:write`).
+Claude asks only for the permissions its tools need: read and publish social posts (`social:read`, `social:write`), read analytics (`analytics:read`), write text (`articles:write`) and read the result of a text job (`jobs:read`).
 
 ## What you can ask
 
@@ -55,11 +55,11 @@ Claude shows you the exact text, media and accounts before it publishes a post o
 | `retry_social_post` | Publish a failed post again | `social:write` |
 | `list_comments` | Read comments on your posts | `social:read` |
 | `reply_to_comment` | Reply to a comment on your post | `social:write` |
-| `get_analytics_overview` | Overview of your accounts' performance | `analytics:read` |
+| `get_analytics_overview` | Posting summary: total posts, total engagement, top platform, posts per day | `analytics:read` |
 | `get_post_analytics` | Results per post | `analytics:read` |
 | `get_post_analytics_timeline` | How one post performed over time | `analytics:read` |
 | `generate_caption` | Write a caption for a social network | `social:write` |
-| `rewrite_content` | Rewrite your text | `articles:write` |
+| `rewrite_content` | Rewrite your text | `articles:write`, `jobs:read` |
 
 Calls are billed like any other API call; see [Pricing](/pricing). For every SmartlyQ tool (content generation, SEO, CRM, calendar and more), connect the full [MCP server](/mcp-server) instead.
 

@@ -100,7 +100,7 @@ Each tool needs the scope shown on your API key (or granted at OAuth sign-in). A
 | `list_webhooks` | List webhook subscriptions + available events | `webhooks:read` |
 | `create_webhook` | Subscribe an HTTPS URL to events | `webhooks:write` |
 | `delete_webhook` | Delete a webhook subscription | `webhooks:write` |
-| `get_analytics_overview` | Likes/impressions/clicks/views overview | `analytics:read` |
+| `get_analytics_overview` | Posting summary: total posts, total engagement, top platform, posts per day | `analytics:read` |
 | `get_post_analytics` | Per-post impressions, engagement and clicks, newest first (filter by platform and date, paginated) | `analytics:read` |
 | `get_post_analytics_timeline` | One post's metric history per platform (reach, likes, comments, shares, saves, video views over time) | `analytics:read` |
 
@@ -108,7 +108,7 @@ Each tool needs the scope shown on your API key (or granted at OAuth sign-in). A
 
 | Tool | What it does | Scope |
 |------|--------------|-------|
-| `rewrite_content` | Rewrite/rephrase text | `articles:write` |
+| `rewrite_content` | Rewrite/rephrase text | `articles:write`, `jobs:read` |
 | `generate_article` | Generate a long-form article | `articles:write` |
 | `generate_image` | Generate an image | `images:write` |
 | `list_video_models` | List video models + options | `videos:read` |
