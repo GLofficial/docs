@@ -569,6 +569,7 @@
                   "POST /social/posts/{post_id}/unpublish",
                   "POST /social/posts/{post_id}/edit",
                   "POST /social/posts/{post_id}/update-metadata",
+                  "GET /social/posts/{post_id}/youtube-metadata",
                   "POST /social/posts/sync-external",
                   "DELETE /social/posts/{post_id}/recycle",
                   "DELETE /social/posts/{post_id}"
