@@ -6,6 +6,15 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 21, 2026" tags={["API", "MCP"]}>
+## Ads: changing an ad keeps its text
+
+- **Fix:** `PATCH /ads/ads/{id}` now keeps the texts of ads made in Meta's Ads Manager that store them apart from the rest of the ad. Before, a change that did not send the texts, such as a new link or image, could leave such an ad without its primary text and headline.
+- **`GET /ads/ads/{id}`** now shows those texts in `content`. When Meta shows only one text of each kind and the ad may have more, `content_note` says so, and a change to that ad answers with a warning.
+- **Several texts on a video ad:** when such an ad has several primary texts, headlines or descriptions, a change is refused until you send the one to keep. Nothing is changed.
+- **Several images or videos in one ad:** a change to its content is now refused. Before, the ad was cut to its first file.
+</Update>
+
 <Update label="December 18, 2026" tags={["API", "MCP"]}>
 ## YouTube: update videos uploaded outside SmartlyQ
 
