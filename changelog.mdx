@@ -7,6 +7,15 @@ icon: "clock-rotate-left"
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
 <Update label="December 21, 2026" tags={["API", "MCP"]}>
+## Ads: lead forms with your own questions
+
+- **New `custom_questions`** on `POST /ads/lead-forms`: short answer, multiple choice and appointment time.
+- **New `greeting`, `form_type` and `thank_you`:** a greeting before the questions, a review step for people with higher intent, and a thank-you page with a website or call button.
+- **More contact questions in `standard_fields`:** `WORK_EMAIL`, `WORK_PHONE_NUMBER`, `STREET_ADDRESS` and `DATE_OF_BIRTH`. The list may now be left out when you send your own questions.
+- **Fix:** a form with `PHONE_NUMBER` was sent to Meta under a name Meta does not list for the phone question. It now uses Meta's own name.
+- **Changed:** an unknown value in `standard_fields` is now refused with `422`. Before, it was left out of the form without a word.
+- **When Meta does not answer,** the call returns `503` with `retryable: false`: the form may have been created, so look for it before you send it again.
+
 ## A post whose publishing stopped shows it sooner
 
 - **Changed:** when publishing stops before it finishes, the post now fails with `PUBLISH_INTERRUPTED` and its charge is returned after about half an hour on every network, not only on Instagram. Before, it could stay in `processing` for 12 hours. In rare cases it can still take that long. Check the account before you retry: some accounts may already have the post.
