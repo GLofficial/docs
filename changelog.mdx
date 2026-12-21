@@ -7,6 +7,13 @@ icon: "clock-rotate-left"
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
 <Update label="December 21, 2026" tags={["API", "MCP"]}>
+## Instagram carousels and videos publish in the background
+
+- **Changed: `POST /social/posts`** with an Instagram carousel or video now answers at once with `status: processing` (or `scheduled` when all publishing places are busy) instead of the final result. Read `GET /social/posts/{post_id}` or use the `post.published`, `post.partial` and `post.failed` webhooks. Before, a carousel with a video could run out of time and stay in `processing` without an error. Other posts still answer with the result.
+- **`POST /social/posts/{post_id}/retry`** works the same way for these posts.
+- **New error: `PUBLISH_INTERRUPTED`.** A post whose publishing stopped before it finished now fails with this code, for an Instagram-only post after about half an hour instead of 12 hours, and its charge is returned. Check the account, then retry.
+- **`DELETE /social/posts/{post_id}`** answers `409 POST_PUBLISHING` while the post is being published. Before, only our record was deleted and the post could still appear.
+
 ## Ads: changing an ad keeps its text
 
 - **Fix:** `PATCH /ads/ads/{id}` now keeps the texts of ads made in Meta's Ads Manager that store them apart from the rest of the ad. Before, a change that did not send the texts, such as a new link or image, could leave such an ad without its primary text and headline.
