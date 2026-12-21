@@ -7,6 +7,11 @@ icon: "clock-rotate-left"
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
 <Update label="December 21, 2026" tags={["API", "MCP"]}>
+## A post whose publishing stopped shows it sooner
+
+- **Changed:** when publishing stops before it finishes, the post now fails with `PUBLISH_INTERRUPTED` and its charge is returned after about half an hour on every network, not only on Instagram. Before, it could stay in `processing` for 12 hours. In rare cases it can still take that long. Check the account before you retry: some accounts may already have the post.
+- **Fix:** a retry that is still uploading after 15 minutes can no longer be started a second time.
+
 ## More posts publish in the background
 
 - **Changed: `POST /social/posts`** and **`POST /social/posts/{post_id}/retry`** now also answer at once with `status: processing` (or `scheduled` when all publishing places are busy) for a video on any network, a Threads carousel, a file link without an extension, and a post to more than 10 accounts. Before, only Instagram carousels and videos did. Read `GET /social/posts/{post_id}` or use the `post.published`, `post.partial` and `post.failed` webhooks for the result. Other posts still answer with the result.
