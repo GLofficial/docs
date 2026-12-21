@@ -13,6 +13,10 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 - **`GET /ads/ads/{id}`** now shows those texts in `content`. When Meta shows only one text of each kind and the ad may have more, `content_note` says so, and a change to that ad answers with a warning.
 - **Several texts on a video ad:** when such an ad has several primary texts, headlines or descriptions, a change is refused until you send the one to keep. Nothing is changed.
 - **Several images or videos in one ad:** a change to its content is now refused. Before, the ad was cut to its first file.
+
+## Ads: a draft campaign cannot be paused or resumed
+
+- **Fix:** `POST /ads/campaigns/{id}/pause`, `/resume` and `POST /ads/campaigns/bulk-status` now refuse a campaign that is only a draft here and not on the ad platform. Before, its status changed to paused or active although nothing was running.
 </Update>
 
 <Update label="December 18, 2026" tags={["API", "MCP"]}>
