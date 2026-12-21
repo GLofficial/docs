@@ -11,6 +11,8 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **New `custom_questions`** on `POST /ads/lead-forms`: short answer, multiple choice and appointment time.
 - **New `greeting`, `form_type` and `thank_you`:** a greeting before the questions, a review step for people with higher intent, and a thank-you page with a website or call button.
+- **New `language`:** the language of Meta's own words on the form, one of 32. Without it Meta uses US English.
+- **New `phone_verification`:** `optional` or `required` lets Meta check the phone number with a code sent by text message.
 - **More contact questions in `standard_fields`:** `WORK_EMAIL`, `WORK_PHONE_NUMBER`, `STREET_ADDRESS` and `DATE_OF_BIRTH`. The list may now be left out when you send your own questions.
 - **Fix:** a form with `PHONE_NUMBER` was sent to Meta under a name Meta does not list for the phone question. It now uses Meta's own name.
 - **Changed:** an unknown value in `standard_fields` is now refused with `422`. Before, it was left out of the form without a word.
