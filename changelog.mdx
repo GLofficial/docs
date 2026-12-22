@@ -11,6 +11,11 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **New `GET /ads/pixels/{id}`:** one Meta pixel with what Meta counted over 7, 14 or 28 days (`days`): events by day from browsers and from our server, each event with when it was last seen, and the website addresses the events came from. It also lists the funnels, websites and stores of the workspace that carry the pixel.
 - **When Meta does not send the numbers just now,** `stats.read` is `false` and the counts are `null`, not zero. Ask again in a minute. Meta's numbers are kept for 5 minutes.
+
+## Ads: make a pixel
+
+- **New `POST /ads/pixels`:** makes a Meta pixel in an ad account the workspace tracks, with `ad_account_id` and `name` (up to 100 characters). The key's owner must be an owner or admin of the workspace.
+- **When Meta does not answer,** the call returns `503` with `retryable: false`: the pixel may have been made, so look for it in `GET /ads/pixels` before you send it again. The same name for the same account within a minute answers `409`.
 </Update>
 
 <Update label="December 21, 2026" tags={["API", "MCP"]}>
