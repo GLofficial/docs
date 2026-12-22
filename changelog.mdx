@@ -16,6 +16,10 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **New `POST /ads/pixels`:** makes a Meta pixel in an ad account the workspace tracks, with `ad_account_id` and `name` (up to 100 characters). The key's owner must be an owner or admin of the workspace.
 - **When Meta does not answer,** the call returns `503` with `retryable: false`: the pixel may have been made, so look for it in `GET /ads/pixels` before you send it again. The same name for the same account within a minute answers `409`.
+
+## Threads: unpublish says when to reconnect
+
+- **A Threads account connected without permission to delete posts** (the person unticked it when connecting) now fails `POST /social/posts/{post_id}/unpublish` for Threads before anything is sent to Threads, with `details.failures.threads` = `missing_permission`. `error.code` stays `PLATFORM_DELETE_FAILED`; the message says to reconnect the account and allow deleting posts.
 </Update>
 
 <Update label="December 21, 2026" tags={["API", "MCP"]}>
