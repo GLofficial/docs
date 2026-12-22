@@ -63,6 +63,24 @@ Claude shows you the exact text, media and accounts before it publishes a post o
 
 Calls are billed like any other API call; see [Pricing](/pricing). For every SmartlyQ tool (content generation, SEO, CRM, calendar and more), connect the full [MCP server](/mcp-server) instead.
 
+## Troubleshooting
+
+| What you see in Claude | What it means | What to do |
+|------|------|------|
+| "This app is turned off for now. Please try again later." | The SmartlyQ connector is switched off for a while. Your connection is kept. | Try again later. You don't need to reconnect. |
+| A "Reconnect" card, or Claude asks you to sign in to SmartlyQ again | Your connection was disconnected in SmartlyQ or has expired. | Select **Connect**, sign in again, pick your workspace and select **Allow**. |
+| "API key lacks required scope: ..." | A permission was unticked when you allowed Claude. | Disconnect SmartlyQ in Claude's connector settings, connect again and keep all permissions ticked on the Allow screen. |
+| "Your subscription plan does not include API access. Please upgrade to a plan with API access enabled." | The connector needs a plan that includes API access. | Choose such a plan in your SmartlyQ billing settings. |
+| "This account has no active subscription. Choose a plan to use the API." or "This account's subscription has been cancelled. Resume your subscription to use the API." | There is no active subscription on the account. | Choose or resume a plan in your SmartlyQ billing settings. Your API wallet balance is kept. |
+| "This account is paused until the outstanding payment is made." | A renewal payment is outstanding. | Pay it in your SmartlyQ billing settings; the connector works again right after. |
+| "Wallet balance is insufficient for this request" | Connector calls are charged to the workspace's API wallet, and it is empty. | Top up the API wallet in the [Developer Dashboard](https://app.smartlyq.com/next/developer). |
+| "This workspace is not active. Contact your agency to use the API." | Your workspace belongs to an agency and is not active. | Contact your agency. |
+| Claude finds no social accounts | No social account is connected in this workspace, or you picked another workspace at sign-in. | Connect your accounts in SmartlyQ, or reconnect Claude and pick the right workspace. |
+| A post failed on one network | That network refused the post; Claude says why. | Check the account (ask Claude "Is my Facebook Page connection working?"), reconnect it in SmartlyQ if needed, then ask Claude to retry the post. |
+| A scheduled post is at the wrong time | Claude used another time zone. | Tell Claude your time zone (for example "New York time"); it schedules in that zone. |
+
+Anything else: [contact us](https://smartlyq.com/contact) with the time and what you asked Claude.
+
 ## Disconnect
 
 Remove the connector in Claude's connector settings, or disconnect it in SmartlyQ under **Settings > Developer API > Connections**. Disconnecting in SmartlyQ revokes Claude's access at once; Claude must sign in again to reconnect.
