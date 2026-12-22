@@ -6,6 +6,13 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 22, 2026" tags={["API", "MCP"]}>
+## Ads: one pixel with its events
+
+- **New `GET /ads/pixels/{id}`:** one Meta pixel with what Meta counted over 7, 14 or 28 days (`days`): events by day from browsers and from our server, each event with when it was last seen, and the website addresses the events came from. It also lists the funnels, websites and stores of the workspace that carry the pixel.
+- **When Meta does not send the numbers just now,** `stats.read` is `false` and the counts are `null`, not zero. Ask again in a minute. Meta's numbers are kept for 5 minutes.
+</Update>
+
 <Update label="December 21, 2026" tags={["API", "MCP"]}>
 ## Ads: lead forms with your own questions
 
