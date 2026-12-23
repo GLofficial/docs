@@ -11,6 +11,10 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **New `thumbnail_not_set` in `publish_notes`** on `GET /social/posts`, `GET /social/posts/{post_id}` and the MCP `list_social_posts`: the YouTube video published, but its custom thumbnail was not set, so YouTube shows its own. `reason` says why in plain words (for example the channel set too many thumbnails recently, or the image could not be read).
 - **A temporary YouTube server error** while setting the thumbnail is now tried once more before it is reported.
+
+## MCP: YouTube SEO tools
+
+- **New MCP tools `seo_youtube_serp`, `seo_youtube_video` and `seo_youtube_transcript`:** the same lookups as `POST /seo/youtube-serp`, `/seo/youtube-video` and `/seo/youtube-subtitles`, at the same prices, with the `seo:read` scope. Assistants connected to the MCP server now see them as their own tools.
 </Update>
 
 <Update label="December 22, 2026" tags={["API", "MCP"]}>
