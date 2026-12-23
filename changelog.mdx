@@ -15,6 +15,11 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 ## MCP: YouTube SEO tools
 
 - **New MCP tools `seo_youtube_serp`, `seo_youtube_video` and `seo_youtube_transcript`:** the same lookups as `POST /seo/youtube-serp`, `/seo/youtube-video` and `/seo/youtube-subtitles`, at the same prices, with the `seo:read` scope. Assistants connected to the MCP server now see them as their own tools.
+
+## YouTube video details: exact dates and subscriber numbers in every market
+
+- **`POST /seo/youtube-video` now always answers in English,** whatever `language` is sent. In other languages `timestamp` could be wrong (day and month swapped) or missing, and `channel_subscribers` was `null`. Now `timestamp` is the exact publish time and `channel_subscribers` carries the number. `published` and `channel_subscribers_text` read in English; title, description and tags are the video's own, as before. `language` is still accepted and ignored.
+- **`POST /seo/youtube-serp`:** a channel card's `video_count` is `null` when the count is not known, instead of `0`. `items` follows YouTube's results page, so it can hold more entries than `depth` (channel cards and shelves come on top).
 </Update>
 
 <Update label="December 22, 2026" tags={["API", "MCP"]}>
