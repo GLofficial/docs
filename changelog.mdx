@@ -25,6 +25,10 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **`POST /seo/youtube-video` now always answers in English,** whatever `language` is sent. In other languages `timestamp` could be wrong (day and month swapped) or missing, and `channel_subscribers` was `null`. Now `timestamp` is the exact publish time and `channel_subscribers` carries the number. `published` and `channel_subscribers_text` read in English; title, description and tags are the video's own, as before. `language` is still accepted and ignored.
 - **`POST /seo/youtube-serp`:** a channel card's `video_count` is `null` when the count is not known, instead of `0`. `items` follows YouTube's results page, so it can hold more entries than `depth` (channel cards and shelves come on top).
+
+## YouTube: update-metadata keeps to YouTube's limits
+
+- **`POST /social/posts/{post_id}/update-metadata`** now cleans what it sends to YouTube's own rules: `<` and `>` are removed from the title and description, each tag is sent once (whatever its case), tags shorter than 2 or longer than 100 characters are left out, and the tag list stays within YouTube's 500 characters. A title of only spaces leaves the title as it is. Tags you send still replace the video's tags, as before.
 </Update>
 
 <Update label="December 22, 2026" tags={["API", "MCP"]}>
