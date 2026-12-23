@@ -21,4 +21,11 @@ different one (for example it forced the video private), the post still
 publishes and carries a `privacy_changed` entry in `publish_notes`, with the
 reason "You chose Public, YouTube set Private."
 
+**A thumbnail YouTube did not take is reported.** When a custom thumbnail is
+not set (YouTube refused it, or the file could not be loaded), the video still
+publishes and carries a `thumbnail_not_set` entry in `publish_notes`, with the
+reason in plain words, for example "YouTube did not allow a custom thumbnail on
+this video." When YouTube answers with a temporary server error, the thumbnail
+is sent once more before that.
+
 See [all platforms](/platforms) for the capability matrix and media rules.

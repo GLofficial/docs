@@ -6,6 +6,13 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 23, 2026" tags={["API", "MCP"]}>
+## YouTube: a thumbnail that was not set is reported
+
+- **New `thumbnail_not_set` in `publish_notes`** on `GET /social/posts`, `GET /social/posts/{post_id}` and the MCP `list_social_posts`: the YouTube video published, but its custom thumbnail was not set, so YouTube shows its own. `reason` says why in plain words (for example the channel set too many thumbnails recently, or the image could not be read).
+- **A temporary YouTube server error** while setting the thumbnail is now tried once more before it is reported.
+</Update>
+
 <Update label="December 22, 2026" tags={["API", "MCP"]}>
 ## Ads: one pixel with its events
 
