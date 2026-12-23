@@ -7,6 +7,11 @@ icon: "clock-rotate-left"
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
 <Update label="December 23, 2026" tags={["API", "MCP"]}>
+## Ads: pixel numbers match Events Manager
+
+- **`GET /ads/pixels/{id}` now counts the same days as Events Manager:** the last 7, 14 or 28 whole days up to yesterday, in the time zone Meta answers in. Before, the period ran up to today, so the numbers could not match Events Manager one for one. Events from today still count for `last`.
+- **New `stats.by_day[].total`:** all events that day, from Meta's counts per event. Meta gives the browser and server split for only part of the events, so `browser` plus `server` can be lower than `total`.
+
 ## YouTube: a thumbnail that was not set is reported
 
 - **New `thumbnail_not_set` in `publish_notes`** on `GET /social/posts`, `GET /social/posts/{post_id}` and the MCP `list_social_posts`: the YouTube video published, but its custom thumbnail was not set, so YouTube shows its own. `reason` says why in plain words (for example the channel set too many thumbnails recently, or the image could not be read).
