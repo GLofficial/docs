@@ -7,6 +7,18 @@ icon: "clock-rotate-left"
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
 <Update label="December 24, 2026" tags={["API", "MCP"]}>
+## Ads: which ad brought each lead and sale
+
+- **New `counted` on `GET /ads/results`** (`last_click` or `first_click`): next to Meta's numbers, each row carries the leads and sales that arrived in the workspace from it, with cost per lead, cost per sale and ROAS. `summary.counted` says since when we count, and how many came from Facebook or Instagram without saying which ad.
+- **Changed: new Meta ads get tracking tags on their links** (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), so visits, leads and sales can be tied to the ad. A tag you set yourself, in the link or in the tags, is never replaced. Turn it off in Ad Manager > Settings > Tracking.
+
+## Ads: lead forms with consent, sent to the CRM
+
+- **New `consent` on `POST /ads/lead-forms`:** your own consent text with up to 5 checkboxes. They always start unticked, and each one a person ticks becomes a tag on the contact.
+- **Changed: leads of a new form go to the CRM on their own,** from the first one. Send `send_to_crm: false` to leave them at Meta. A form that asks for no email or phone is made without the CRM, as before.
+- **New `crm_sync` in the answer:** `on`, `off`, `page_off` (lead sync is switched off for the Page) or `failed`.
+- **New `settings.lead_goal` on `POST /ads/campaigns`:** `quality` asks Meta for people more likely to become customers, instead of as many leads as possible (`volume`, the default). For ads with a lead form.
+
 ## YouTube transcripts: read in the video's own language
 
 - **`POST /seo/youtube-subtitles` finds the language spoken in the video by itself.** Before, it looked in English unless you sent `language`, so a video in another language could come back with no lines. `language` is now a hint: when there is no transcript in it, the video's own is read. `data.language` says which one you got.
