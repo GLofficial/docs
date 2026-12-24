@@ -6,6 +6,19 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 24, 2026" tags={["API", "MCP"]}>
+## YouTube transcripts: read in the video's own language
+
+- **`POST /seo/youtube-subtitles` finds the language spoken in the video by itself.** Before, it looked in English unless you sent `language`, so a video in another language could come back with no lines. `language` is now a hint: when there is no transcript in it, the video's own is read. `data.language` says which one you got.
+- **Changed: no transcript now answers `404 RESOURCE_NOT_FOUND`** and is refunded. Before, it was a charged `200` with `line_count` 0. The message says when YouTube lists subtitles that could not be read.
+- **`subtitles_language`** is never swapped for another language: when those subtitles do not exist, the answer is `404`.
+- The MCP tool `seo_youtube_transcript` works the same way.
+
+## YouTube: update-metadata keeps the spoken language
+
+- **Fix:** `POST /social/posts/{post_id}/update-metadata` no longer lets YouTube mark a video as US English when the language of its title and description is set and its spoken language is not. A spoken language the video already has stays. When neither is set, YouTube still marks the video as US English after a change; set the video language in YouTube Studio to avoid it.
+</Update>
+
 <Update label="December 23, 2026" tags={["API", "MCP"]}>
 ## Ads: pixel numbers match Events Manager
 
