@@ -31,6 +31,7 @@ description: "Every per-platform option you can set on a post, per platform."
 | `type` | `post`, `reel` or `story`. Omit it for a normal post. `feed`, `video`, `photo`, `image` are aliases of `post`; `reels` of `reel`; `stories` of `story`. Anything else is rejected with `POST_TYPE_UNSUPPORTED`. A `reel` or `story` takes exactly one file; more is refused with `422 VALIDATION_ERROR` (use `post` for a carousel). |
 | `share_to_story` | Also publish the media as a story |
 | `share_to_feed` | Reels: whether the reel also appears in the main feed (Instagram's default when omitted) |
+| `trial_graduation_strategy` | Reels: publish as a [trial reel](/platforms/instagram#trial-reels), shown to people who do not follow the account first. `MANUAL` - someone shares it to followers in the Instagram app; `SS_PERFORMANCE` - Instagram shares it when it performs well. Needs `type: "reel"` and cannot be combined with `share_to_story`. |
 | `first_comments` | Up to 5 comments posted right after publishing (`first_comment` legacy singular works) |
 | `_thumbnail.url` / `_thumbnail.timestamp_ms` | Reel cover image (JPEG only - a PNG or WebP cover is not sent and a frame of the video is used), or cover frame at an offset |
 

@@ -42,6 +42,31 @@ known ending (a share link, `.../file?id=123`), SmartlyQ reads the first bytes o
 the file to tell, so a video sent that way publishes as a video. Links that
 point at private or internal addresses are never fetched.
 
+## Trial reels
+
+A trial reel is shown to people who do not follow the account first. Send
+`trial_graduation_strategy` with `type: "reel"`:
+
+```json
+"platform_options": {
+  "instagram": { "type": "reel", "trial_graduation_strategy": "MANUAL" }
+}
+```
+
+| Value | When followers see it |
+|---|---|
+| `MANUAL` | When someone shares it to followers in the Instagram app |
+| `SS_PERFORMANCE` | When it performs well; Instagram shares it by itself |
+
+- This is Meta's `trial_params.graduation_strategy`. Sending `trial_params` is
+  refused with a message naming our key, so a trial is never published to
+  everyone by mistake.
+- A trial with another post type, or together with `share_to_story`, is refused
+  with `422 VALIDATION_ERROR`. `share_to_feed` is not used for a trial.
+- Instagram decides which accounts may publish trials. For the others the post
+  fails with Instagram's reason; it is not published as a normal reel instead.
+- Instagram's API has no call to share a `MANUAL` trial to followers.
+
 ## When an extra step fails
 
 A first comment or a share to story runs after the post is already live, so its
