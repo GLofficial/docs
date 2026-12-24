@@ -41703,7 +41703,7 @@
                 "first_click"
               ]
             },
-            "description": "Also return the leads and sales counted here for each row, by the last or the first ad the person clicked. Left out: only what Meta counted."
+            "description": "Also return the leads, qualified leads and sales counted here for each row, by the last or the first ad the person clicked. Left out: only what Meta counted."
           }
         ],
         "responses": {
@@ -41808,6 +41808,14 @@
                                     "type": "integer",
                                     "example": 12
                                   },
+                                  "qualified_leads": {
+                                    "type": [
+                                      "integer",
+                                      "null"
+                                    ],
+                                    "example": 4,
+                                    "description": "Of these leads, those whose deal reached the stage picked in Ad Manager > Conversions > CRM events. Null until a stage is picked."
+                                  },
                                   "sales": {
                                     "type": "integer",
                                     "example": 7,
@@ -41826,6 +41834,14 @@
                                     "example": 10.0,
                                     "description": "spend / leads; null without either."
                                   },
+                                  "cost_per_qualified_lead": {
+                                    "type": [
+                                      "number",
+                                      "null"
+                                    ],
+                                    "example": 30.0,
+                                    "description": "spend / qualified_leads; null without either."
+                                  },
                                   "cost_per_sale": {
                                     "type": [
                                       "number",
@@ -41840,7 +41856,7 @@
                                       "null"
                                     ],
                                     "example": 5.08,
-                                    "description": "revenue / spend; null without spend."
+                                    "description": "revenue / spend; null without spend, or when part of the sales came in another currency."
                                   }
                                 }
                               }
@@ -41954,6 +41970,22 @@
                                   "example": "2026-12-24",
                                   "description": "The day of the first lead recorded with its source. Leads before it are not counted."
                                 },
+                                "qualified_stage": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "example": "Good lead",
+                                  "description": "The CRM stage that makes a lead a qualified one. Null until one is picked."
+                                },
+                                "time_zone": {
+                                  "type": [
+                                    "string",
+                                    "null"
+                                  ],
+                                  "example": "Europe/Athens",
+                                  "description": "The time zone the days are counted in: the ad account's own, so they are the same days as Meta's."
+                                },
                                 "not_tied_to_an_ad": {
                                   "type": "object",
                                   "description": "From Facebook or Instagram, but not tied to one ad: the link had no tracking tags, or the ad is not in this workspace.",
@@ -41961,6 +41993,13 @@
                                     "leads": {
                                       "type": "integer",
                                       "example": 1
+                                    },
+                                    "qualified_leads": {
+                                      "type": [
+                                        "integer",
+                                        "null"
+                                      ],
+                                      "example": 0
                                     },
                                     "sales": {
                                       "type": "integer",

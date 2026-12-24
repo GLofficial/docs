@@ -9,7 +9,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 <Update label="December 24, 2026" tags={["API", "MCP"]}>
 ## Ads: which ad brought each lead and sale
 
-- **New `counted` on `GET /ads/results`** (`last_click` or `first_click`): next to Meta's numbers, each row carries the leads and sales that arrived in the workspace from it, with cost per lead, cost per sale and ROAS. `summary.counted` says since when we count, and how many came from Facebook or Instagram without saying which ad.
+- **New `counted` on `GET /ads/results`** (`last_click` or `first_click`): next to Meta's numbers, each row carries the leads and sales that arrived in the workspace from it, with cost per lead, cost per sale and ROAS. Pick a CRM stage in Ad Manager > Conversions > CRM events and it also carries `qualified_leads` and `cost_per_qualified_lead`. `summary.counted` says since when we count, in which time zone the days are (the ad account's own), and how many came from Facebook or Instagram without saying which ad.
 - **Changed: new Meta ads get tracking tags on their links** (`utm_source`, `utm_medium`, `utm_campaign`, `utm_term`, `utm_content`), so visits, leads and sales can be tied to the ad. A tag you set yourself, in the link or in the tags, is never replaced. Turn it off in Ad Manager > Settings > Tracking.
 
 ## Ads: lead forms with consent, sent to the CRM
