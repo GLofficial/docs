@@ -11,6 +11,7 @@ Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal
 
 - **New `platform_options.instagram.trial_graduation_strategy`** (`MANUAL` or `SS_PERFORMANCE`): publishes a reel as a trial, shown to people who do not follow the account first. Works on create, schedule, bulk and update. A trial that could not go out as a trial (another post type, or with `share_to_story`) is refused with `VALIDATION_ERROR`, never published to everyone. See [Trial reels](/platforms/instagram#trial-reels).
 - **The Instagram options are now in the API schema** (`InstagramPlatformOptions`): `type`, `content`, `media_urls`, `first_comments`, `share_to_story`, `share_to_feed` and the new one. Before, only the Platform Options guide listed them, so assistants reading the schema had to guess names such as `first_comments`.
+- **The options of the other networks are in the schema too:** Facebook, YouTube, LinkedIn, X, Threads, Google Business, Telegram, Tumblr, Bluesky and Discord, and the video cover (`_thumbnail`). Nothing changed in how they work.
 </Update>
 
 <Update label="December 24, 2026" tags={["API", "MCP"]}>

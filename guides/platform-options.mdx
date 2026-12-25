@@ -9,12 +9,12 @@ description: "Every per-platform option you can set on a post, per platform."
 ```json
 {
   "content": "Global caption",
-  "platforms": ["instagram", "youtube", "reddit"],
+  "platforms": ["instagram", "youtube", "threads"],
   "account_ids": [12, 34, 56],
   "platform_options": {
     "instagram": { "share_to_story": true, "first_comments": ["Link in bio!"] },
     "youtube":   { "title": "My video", "privacy": "unlisted", "tags": ["howto", "smartlyq"] },
-    "reddit":    { "subreddit": "test", "title": "Show & tell", "flair_id": "abc-123" }
+    "threads":   { "reply_control": "followers_only" }
   }
 }
 ```
@@ -38,7 +38,7 @@ description: "Every per-platform option you can set on a post, per platform."
 ### YouTube
 | Key | Effect |
 |---|---|
-| `title` | Video title (defaults derived from content) |
+| `title` | Video title, up to 100 characters. Send it: without one the video gets a general title |
 | `privacy` | `public` · `private` · `unlisted` |
 | `made_for_kids` | COPPA audience declaration (default false) |
 | `tags` | Array of video tags/keywords |
@@ -116,9 +116,10 @@ Posting a link instead of a self post is automatic when the post carries media s
 | Key | Effect |
 |---|---|
 | `post_type` | `STANDARD` · `EVENT` · `OFFER` |
-| `event_title`, `event_start_date`, `event_end_date`, `event_start_time`, `event_end_time` | Event posts |
-| `offer_coupon`, `offer_redeem_url`, `offer_terms` | Offer posts |
-| `cta_type`, `cta_url` | Call-to-action button |
+| `event_title`, `event_start_date`, `event_end_date`, `event_start_time`, `event_end_time` | Event posts. Title and both dates are required (`YYYY-MM-DD`); times are `HH:MM`, the whole day when omitted |
+| `offer_title`, `offer_start_date`, `offer_end_date` | Offer posts, all three required (dates as `YYYY-MM-DD`) |
+| `offer_coupon`, `offer_redeem_url`, `offer_terms` | Offer posts, optional |
+| `cta_type`, `cta_url` | Call-to-action button on standard and event posts: `LEARN_MORE`, `BOOK`, `ORDER`, `SHOP`, `SIGN_UP` (each needs `cta_url`) or `CALL` |
 | `language_code` | Post language |
 
 ### Pinterest
