@@ -5,11 +5,13 @@ iconType: "brands"
 description: "Reddit support in the SmartlyQ API: limits, post types, capabilities, and how to connect."
 ---
 
+<Note>Posting to Reddit through the API is not available yet. A post that names it is refused with `VALIDATION_ERROR`.</Note>
+
 | | |
 |---|---|
 | **Caption limit** | 40,000 characters (self-text) |
 | **Post types** | Text posts, link posts |
-| **Capabilities** | Publish · Comments · Direct messages |
+| **Capabilities** | Comments · Direct messages |
 | **Connect** | Headless (`POST /v1/social/connect/reddit`) or dashboard |
 | **Tokens** | ~1 hour, auto-refreshed |
 

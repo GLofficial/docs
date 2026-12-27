@@ -58,6 +58,9 @@ description: "Every per-platform option you can set on a post, per platform."
 | `_thumbnail.timestamp_ms` | Video cover frame offset |
 
 ### Reddit
+
+<Note>Posting to Reddit through the API is not available yet. A post that names it is refused.</Note>
+
 | Key | Effect |
 |---|---|
 | `subreddit` | Target subreddit (overrides the account default) |
@@ -123,9 +126,18 @@ Posting a link instead of a self post is automatic when the post carries media s
 | `language_code` | Post language |
 
 ### Pinterest
-`title`, `board_id`, `link` (destination), `alt_text`; video cover via a second media item or `_thumbnail.url`.
+| Key | Effect |
+|---|---|
+| `board_id` | **Required.** The board to pin to - `GET /social/accounts/{account_id}/pinterest/boards` lists them |
+| `title` | Title of the pin, up to 100 characters |
+| `link` | Where the pin leads when someone clicks it |
+| `alt_text` | Description of the picture for people who cannot see it, up to 500 characters |
+| `_thumbnail.url` | Video cover (or send an image as the second media item) |
 
 ### Snapchat
+
+<Note>Posting to Snapchat through the API is not available yet. A post that names it is refused.</Note>
+
 `surface` (story / spotlight), `save_to_profile`, `title` (saved stories, ≤45 chars), `description` + `locale` (spotlight).
 
 ### Telegram
