@@ -6,6 +6,14 @@ icon: "clock-rotate-left"
 
 Product updates for the SmartlyQ Developer API, MCP server, and Developer Portal. All endpoints live at `https://api.smartlyq.com/v1`.
 
+<Update label="December 30, 2026" tags={["API", "MCP"]}>
+## Ads: turn Meta's creative enhancements off
+
+- **New `creative_enhancements: "off"`** on `POST /ads/campaigns`, `POST /ads/ad-sets/{id}/ads` and `PATCH /ads/ads/{id}`. Meta then does not change your image, video or texts, add music or comments, show catalog products or change the format. It needs no extra Meta permission. Without it, nothing changes in how ads are made.
+- **New `creative_enhancements` on `GET /ads/ads/{id}`:** `state` is `off`, `on` or `meta_decides`, and `on` and `off` list each one, so you can confirm it on the ad itself.
+- If Meta does not accept one of the switches, the ad is still made and the answer names it.
+</Update>
+
 <Update label="December 27, 2026" tags={["API", "MCP"]}>
 ## Pinterest: post through the API
 
